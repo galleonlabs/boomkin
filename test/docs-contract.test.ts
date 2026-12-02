@@ -12,6 +12,7 @@ import { templates } from "../src/templates.ts";
 import { workflows } from "../src/workflows.ts";
 import skillCatalog from "../catalog/skills.json";
 import packageFile from "../package.json";
+import pluginMarketplace from "../.claude-plugin/marketplace.json";
 
 // The text Boomkin ships or publishes: the npm package's guides, the website copy, and the
 // strings the CLI prints or writes into a profile. CHANGELOG.md is history and is not checked.
@@ -161,6 +162,7 @@ test("skills, scripts, files, links and anchors named in shipped text exist", ()
   for (const { at, path, text } of lines(everything)) {
     for (const match of text.matchAll(/\bgalleon-[a-z0-9]+(?:-[a-z0-9]+)*/g)) {
       const name = match[0];
+      if (name === pluginMarketplace.name && pluginMarketplace.plugins.some(plugin => text.slice(0, match.index).endsWith(plugin.name + "@"))) continue;
       const partial = /[*$`{]/.test(text[match.index + name.length] ?? "") && !skills.has(name);
       if (!skills.has(name) && !ids.pack.has(name.replace(/^galleon-/, "")) && !partial) failures.push(`${at}: ${name} is not a catalogue skill or package`);
     }

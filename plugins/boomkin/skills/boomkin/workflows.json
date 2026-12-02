@@ -1,0 +1,934 @@
+[
+  {
+    "id": "hyperliquid-wallet-audit",
+    "protocol": "Hyperliquid",
+    "title": "Find fees, funding costs and exposure in a public wallet",
+    "skill": "hyperliquid-wallet-audit",
+    "pack": "hyperliquid-skills",
+    "inputs": [
+      "Public account address and mainnet or testnet",
+      "UTC startTime and endTime for the activity window",
+      "Maximum history pages and explicit coverage limits"
+    ],
+    "output": "Reproducible wallet diagnostics with captured source hashes, observed realized PnL, signed fees and funding, maker/taker costs, current exposure and explicit history gaps.",
+    "access": "Bounded official Hyperliquid public info reads; no trading key or wallet connection. Default perpetual activity is distinct from a complete portfolio or verified investment return.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/hyperliquid/skills/hyperliquid-wallet-audit/SKILL.md"
+  },
+  {
+    "id": "strategy-validation",
+    "protocol": "Strategy research",
+    "title": "Validate a frozen rule with higher costs and a held-out period",
+    "skill": "galleon-defi-strategy-backtest",
+    "pack": "defi-strategy-skills",
+    "inputs": [
+      "Absolute dataFile and specFile paths for a sourced daily USD series and frozen rule",
+      "Optional splitIndex for the first held-out observation",
+      "Baseline fees/slippage and higher-cost assumptions"
+    ],
+    "output": "Separate baseline and higher-cost results for development and held-out periods, same-cost benchmarks, trade logs, input hashes and explicit independent restart accounting.",
+    "access": "Local Node.js helper with no wallet or network request; no parameter optimization, live execution or forward-return claim.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/strategy/skills/galleon-defi-strategy-backtest/SKILL.md"
+  },
+  {
+    "id": "hyperliquid-market",
+    "protocol": "Hyperliquid",
+    "title": "Research a Hyperliquid market before planning a trade",
+    "skill": "hyperliquid-analyze",
+    "pack": "hyperliquid-skills",
+    "inputs": [
+      "Exact network, market and DEX identity",
+      "Research question, observation window and freshness limit",
+      "Liquidity, funding and catalyst evidence requirements"
+    ],
+    "output": "Cited market/funding/liquidity evidence, supported thesis and invalidation conditions with data gaps; historical, paper and live evidence stay separate.",
+    "access": "Existing official public info reads or explicitly configured tools; market analysis grants no financial authority.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/hyperliquid/skills/hyperliquid-analyze/SKILL.md"
+  },
+  {
+    "id": "hyperliquid-review",
+    "protocol": "Hyperliquid",
+    "title": "Review a completed trade against its original intent",
+    "skill": "hyperliquid-review",
+    "pack": "hyperliquid-skills",
+    "inputs": [
+      "Account, market/DEX and completed trade window",
+      "Original ticket, risk unit, order/fill identities and exchange history",
+      "Signed fees/funding, position changes and incident record"
+    ],
+    "output": "Reconciled trade outcome and cost accounting with a separate process grade, incident findings and one supported follow-up test.",
+    "access": "Read-only exchange history and local arithmetic; a profitable result does not establish that controls or authorization were respected.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/hyperliquid/skills/hyperliquid-review/SKILL.md"
+  },
+  {
+    "id": "market-snapshot",
+    "protocol": "Market data",
+    "title": "Capture a bounded market snapshot with source evidence",
+    "skill": "galleon-defi-market-snapshot",
+    "pack": "defi-data-skills",
+    "inputs": [
+      "Resolved CoinGecko IDs and quote currency",
+      "Snapshot or daily-history request, with explicit observation limit",
+      "Maximum acceptable age and comparison source: DefiLlama or Coinbase Exchange for bitcoin, ethereum or solana"
+    ],
+    "output": "Timestamped prices with raw response hashes, anything stale or missing, and where sources disagree. Daily history on request.",
+    "access": "Uses public CoinGecko and documented public comparison reads, and reports limits and outages. Token contracts need the contract-aware token workflow.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/74427f1a15000b0af16018c6e090fc306305d591/packages/data/skills/galleon-defi-market-snapshot/SKILL.md"
+  },
+  {
+    "id": "strategy-backtest",
+    "protocol": "Strategy research",
+    "title": "Test a strategy against a reproducible daily price history",
+    "skill": "galleon-defi-strategy-backtest",
+    "pack": "defi-strategy-skills",
+    "inputs": [
+      "Sourced, ordered daily price dataset with asset identity and units",
+      "Buy-and-hold, funded DCA or moving-average rule",
+      "Funding schedule, fees, slippage and comparison period"
+    ],
+    "output": "A deterministic next-observation backtest, same-cash-flow benchmark, costs, time-weighted return, drawdown, source hash and explicit model limitations.",
+    "access": "Local Node.js helper and a supplied evidence dataset; no exchange, wallet or trading account needed. Daily observations do not prove executable fills.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/strategy/skills/galleon-defi-strategy-backtest/SKILL.md"
+  },
+  {
+    "id": "thesis-review",
+    "protocol": "Research",
+    "title": "Review an investment thesis against explicit invalidation conditions",
+    "skill": "galleon-defi-data",
+    "pack": "defi-data-skills",
+    "inputs": [
+      "Exact asset identity and a written thesis",
+      "Invalidation conditions and evidence standard",
+      "Review frequency and meaningful notification rule"
+    ],
+    "output": "A cited baseline or comparison, verdict for each invalidation condition and unresolved evidence; native scheduling handoff when requested.",
+    "access": "Existing public or explicitly connected official data sources; a saved review frequency does not create a running monitor.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/74427f1a15000b0af16018c6e090fc306305d591/packages/data/skills/galleon-defi-data/SKILL.md"
+  },
+  {
+    "id": "aave-health",
+    "protocol": "Aave",
+    "title": "Stress-test an Aave V3 position",
+    "skill": "galleon-aave-position",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Chain ID, Aave V3 market and wallet",
+      "Collateral/debt and oracle state at one block",
+      "Your proposed borrow, repayment or withdrawal"
+    ],
+    "output": "Current and stressed health factor, debt capacity, reserve restrictions and an unsigned action plan.",
+    "access": "Read-only chain RPC or the official Aave client; no wallet connection needed for public address reads.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-aave-position/SKILL.md"
+  },
+  {
+    "id": "morpho-market",
+    "protocol": "Morpho",
+    "title": "Inspect a Morpho market or vault",
+    "skill": "galleon-morpho-market",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Chain and market ID or vault address",
+      "Asset amount and intended supply or borrow"
+    ],
+    "output": "Market identity, oracle/IRM/LLTV, liquidity and vault allocation or exit constraints.",
+    "access": "Official Morpho API and chain reads; market IDs are not token tickers.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-morpho-market/SKILL.md"
+  },
+  {
+    "id": "compound-borrow",
+    "protocol": "Compound",
+    "title": "Check Compound III borrowing capacity",
+    "skill": "galleon-compound-borrow",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Chain and Comet deployment",
+      "Wallet and desired base-asset borrow"
+    ],
+    "output": "Base debt, collateral limits, interest exposure and an unsigned borrow or repay plan.",
+    "access": "Read-only RPC against the selected Comet deployment.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-compound-borrow/SKILL.md"
+  },
+  {
+    "id": "lido-exit",
+    "protocol": "Lido",
+    "title": "Track a Lido withdrawal to claimability",
+    "skill": "galleon-lido-withdrawals",
+    "pack": "defi-staking-skills",
+    "inputs": [
+      "Ethereum wallet or withdrawal request IDs",
+      "stETH or wstETH amount if planning a new request"
+    ],
+    "output": "Request ownership, finalized/claimed status, claimable ETH and the next supported step.",
+    "access": "Ethereum RPC and official Lido deployment registry; queue timing is not a guarantee.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/staking/skills/galleon-lido-withdrawals/SKILL.md"
+  },
+  {
+    "id": "pendle-maturity",
+    "protocol": "Pendle",
+    "title": "Compare holding PT to maturity with exiting",
+    "skill": "galleon-pendle-maturity",
+    "pack": "defi-yield-skills",
+    "inputs": [
+      "Chain and Pendle market address",
+      "PT/YT holdings, valuation time and proposed exit size"
+    ],
+    "output": "Maturity terms, underlying accounting unit, executable exit comparison and post-expiry route.",
+    "access": "Official Pendle market/API data and chain state.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/yield/skills/galleon-pendle-maturity/SKILL.md"
+  },
+  {
+    "id": "vault-exit",
+    "protocol": "ERC-4626",
+    "title": "Check what a vault withdrawal can return now",
+    "skill": "galleon-vault-exit",
+    "pack": "defi-yield-skills",
+    "inputs": [
+      "Chain, vault address and share owner",
+      "Shares or assets to exit"
+    ],
+    "output": "Preview versus owner limits, rounding, liquidity and asynchronous exit constraints.",
+    "access": "Read-only RPC; a share conversion alone does not prove withdrawable assets.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/yield/skills/galleon-vault-exit/SKILL.md"
+  },
+  {
+    "id": "uniswap-position",
+    "protocol": "Uniswap",
+    "title": "Inspect a Uniswap V3 liquidity position",
+    "skill": "uniswap-v3-liquidity",
+    "pack": "lp-skills",
+    "inputs": [
+      "Chain and position NFT ID",
+      "Token amounts or position sizing budget",
+      "Range intent or monitoring question"
+    ],
+    "output": "Position composition, tick bounds, fee state and a bounded liquidity plan.",
+    "access": "Official deployments and read-only RPC; explicitly V3, not V4 hooks.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lp/skills/uniswap-v3-liquidity/SKILL.md"
+  },
+  {
+    "id": "aerodrome-position",
+    "protocol": "Aerodrome",
+    "title": "Inspect Slipstream liquidity and gauge rewards",
+    "skill": "aerodrome-slipstream",
+    "pack": "lp-skills",
+    "inputs": [
+      "Base pool and position NFT ID",
+      "Wallet and gauge if staked"
+    ],
+    "output": "Range status, gauge custody, fees versus emissions, and exit constraints.",
+    "access": "Base RPC and current Aerodrome/Slipstream deployment records.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lp/skills/aerodrome-slipstream/SKILL.md"
+  },
+  {
+    "id": "uniswap-quote",
+    "protocol": "Uniswap",
+    "title": "Prepare a Uniswap quote for review",
+    "skill": "uniswap-swap",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Input/output chain and token addresses",
+      "Exact input or output amount and wallet",
+      "Slippage limit and recipient"
+    ],
+    "output": "Quote identity, route type, approval/Permit2 requirements and unsigned transaction review.",
+    "access": "Official Uniswap Trading API access; quotes and permit requests never authorize signing.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/uniswap-swap/SKILL.md"
+  },
+  {
+    "id": "bridge-status",
+    "protocol": "LI.FI",
+    "title": "Compare a bridge route and reconcile arrival",
+    "skill": "lifi-cross-chain",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Source/destination chains and token addresses",
+      "Amount, sender and recipient or existing transaction hash"
+    ],
+    "output": "Net destination amount, gas needs, route limits and destination settlement evidence.",
+    "access": "Official LI.FI quote/status API; source confirmation alone is not arrival.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/lifi-cross-chain/SKILL.md"
+  },
+  {
+    "id": "token-research",
+    "protocol": "CoinGecko",
+    "title": "Resolve a token before trusting its price",
+    "skill": "galleon-coingecko-token-research",
+    "pack": "defi-data-skills",
+    "inputs": [
+      "Chain and contract address, or explicit CoinGecko ID",
+      "Quote currency and freshness requirement"
+    ],
+    "output": "Resolved token identity, timestamped market evidence and unsupported or stale fields.",
+    "access": "Official CoinGecko MCP or REST; API tier affects access and freshness.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/74427f1a15000b0af16018c6e090fc306305d591/packages/data/skills/galleon-coingecko-token-research/SKILL.md"
+  },
+  {
+    "id": "yield-screen",
+    "protocol": "DefiLlama",
+    "title": "Screen yields without mistaking emissions for income",
+    "skill": "galleon-defillama-yield-screen",
+    "pack": "defi-data-skills",
+    "inputs": [
+      "Chain, asset and minimum TVL; on Solana, supply the exact token mint to filter by identity",
+      "Base/reward APY preferences and result limit"
+    ],
+    "output": "A reproducible shortlist separating base yield, rewards, missing fields and exit diligence.",
+    "access": "Public DefiLlama yield data or existing official connection; listed APY is not a guaranteed return.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/74427f1a15000b0af16018c6e090fc306305d591/packages/data/skills/galleon-defillama-yield-screen/SKILL.md"
+  },
+  {
+    "id": "coinbase-readiness",
+    "protocol": "Coinbase CDP",
+    "title": "Check AgentKit wallet capabilities",
+    "skill": "galleon-coinbase-agentkit-readiness",
+    "pack": "defi-infra-skills",
+    "inputs": [
+      "Intended network and wallet custody model",
+      "Existing CDP/AgentKit configuration without secrets"
+    ],
+    "output": "Capability and policy gaps, tested read access and the next required setup step.",
+    "access": "Official CDP/AgentKit tools; Coinbase account MCP and Agentic Wallet are separate products.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/infra/skills/galleon-coinbase-agentkit-readiness/SKILL.md"
+  },
+  {
+    "id": "hyperliquid-risk",
+    "protocol": "Hyperliquid",
+    "title": "Review a Hyperliquid account before trading",
+    "skill": "hyperliquid-monitor",
+    "pack": "hyperliquid-skills",
+    "inputs": [
+      "Public account address and venue/market",
+      "Exposure or funding question"
+    ],
+    "output": "Account mode, margin exposure, funding and market evidence for a trade decision.",
+    "access": "Official Hyperliquid public info API; no trading key required for public reads.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/hyperliquid/skills/hyperliquid-monitor/SKILL.md"
+  },
+  {
+    "id": "agent-capabilities",
+    "protocol": "Agent tools",
+    "title": "Choose a tool without granting excess authority",
+    "skill": "galleon-defi-infra",
+    "pack": "defi-infra-skills",
+    "inputs": [
+      "Research question, chain and available official tools",
+      "Required reads or unsigned outputs",
+      "Existing account/cost limits without secrets"
+    ],
+    "output": "A dated capability/access matrix separating public reads, unsigned preparation, simulation, account writes, signing and paid requests; a concrete unsupported-capability result.",
+    "access": "Existing official tools and primary docs; discovery does not create wallets, accept delegated permissions or purchase data.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/infra/skills/galleon-defi-infra/SKILL.md"
+  },
+  {
+    "id": "unsigned-plan",
+    "protocol": "Agent transactions",
+    "title": "Build a deterministic unsigned transaction plan",
+    "skill": "galleon-defi-agent-plan",
+    "pack": "defi-agent-skills",
+    "inputs": [
+      "Chain, protocol/version and verified deployment",
+      "Sender, recipient, token identities and raw-unit amounts",
+      "Action parameters, finite approval limits and current state block"
+    ],
+    "output": "Ordered unsigned prerequisites and payloads, target/value/calldata identity, capability evidence, exact units, continuing permission review and construction limits.",
+    "access": "Official protocol builders or version-matched Nethermind playbooks; local construction has no signer and makes no broadcast.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/agent/skills/galleon-defi-agent-plan/SKILL.md"
+  },
+  {
+    "id": "transaction-simulation",
+    "protocol": "Simulation",
+    "title": "Simulate the exact unsigned payload before review",
+    "skill": "galleon-defi-agent-simulate",
+    "pack": "defi-agent-skills",
+    "inputs": [
+      "Chain, sender, target, value and unsigned calldata",
+      "State block and preceding approval/action sequence",
+      "Expected balance/allowance changes and permitted provider costs"
+    ],
+    "output": "Exact payload/state identity, simulated balance/allowance changes, decoded errors and trace evidence, artificial overrides and unresolved coverage; no execution guarantee.",
+    "access": "Existing official simulation provider or disposable local fork; Tenderly project access, Alchemy quotas or Portals x402 cost remain explicit opt-ins.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/agent/skills/galleon-defi-agent-simulate/SKILL.md"
+  },
+  {
+    "id": "aave-v4-health",
+    "protocol": "Aave V4",
+    "title": "Inspect hub and spoke risk at a verified Aave V4 deployment",
+    "skill": "galleon-aave-v4",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Chain, verified V4 hub/spoke and deployment maturity",
+      "Wallet, position/reserve state and oracle block",
+      "Proposed supply, borrow, repay or withdrawal"
+    ],
+    "output": "Hub/spoke identity, collateral/debt and liquidity, health/capacity and configuration constraints with an unsigned plan; unsupported or preview deployments remain explicit.",
+    "access": "Official Aave docs/MCP and read-only chain RPC; no V3 assumptions transferred to V4 and no wallet approval.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-aave-v4/SKILL.md"
+  },
+  {
+    "id": "erc20-payment-receipt",
+    "protocol": "ERC-20 payments",
+    "title": "Verify a token payment receipt",
+    "skill": "galleon-erc20-payment-receipt",
+    "pack": "defi-payments-skills",
+    "inputs": [
+      "EVM chain ID, transaction hash and token contract",
+      "Expected sender, recipient and exact amount in token base units",
+      "RPC source for the expected chain and the required finality policy"
+    ],
+    "output": "Receipt status, matching transfer logs and finality evidence, with any mismatches or unresolved checks.",
+    "access": "Read-only EVM JSON-RPC. Uses a public or existing RPC endpoint; no wallet or signer required.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/3ed8c98c38d4092839578a0a06cf1a495b3a4a0c/packages/payments/skills/galleon-erc20-payment-receipt/SKILL.md"
+  },
+  {
+    "id": "sablier-stream",
+    "protocol": "Sablier",
+    "title": "Review a vesting or payment stream and its exit rights",
+    "skill": "galleon-sablier-streams",
+    "pack": "defi-payments-skills",
+    "inputs": [
+      "Chain, deployment/module and stream ID or proposed terms",
+      "Token, sender, recipient, funding and schedule",
+      "Cancellation/transfer rights and the current observation time"
+    ],
+    "output": "Module-specific funding, vested/withdrawable amounts, ownership and cancellation rights, schedule/rounding checks and an unsigned plan or existing-stream reconciliation.",
+    "access": "Official Sablier deployments, SDK/indexer and public chain reads; setup and analysis neither fund nor create a stream.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/3ed8c98c38d4092839578a0a06cf1a495b3a4a0c/packages/payments/skills/galleon-sablier-streams/SKILL.md"
+  },
+  {
+    "id": "superfluid-stream",
+    "protocol": "Superfluid",
+    "title": "Review streaming obligations and Super Token liquidity",
+    "skill": "galleon-superfluid-streams",
+    "pack": "defi-payments-skills",
+    "inputs": [
+      "Chain, verified Super Token and stream/agreement identity",
+      "Sender, recipient, signed flow rate and funding horizon",
+      "Current balance, deposit and operator permissions"
+    ],
+    "output": "Current flow, claimable/liquid balance, deposit/runway and operator authority; wrapping, cancellation and liquidation constraints with an unsigned plan.",
+    "access": "Official Superfluid contracts/SDK and public reads; no wrapping, stream creation or delegated operator grant.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/3ed8c98c38d4092839578a0a06cf1a495b3a4a0c/packages/payments/skills/galleon-superfluid-streams/SKILL.md"
+  },
+  {
+    "id": "across-route",
+    "protocol": "Across",
+    "title": "Review a cross-chain quote and reconcile deposit delivery",
+    "skill": "across-bridge",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Source/destination chains and exact token contracts",
+      "Amount, sender, recipient and slippage/fee ceiling",
+      "Quote intent or existing Across deposit/transaction identity"
+    ],
+    "output": "Dated route/quote, fees and destination minimum, exact unsigned target/calldata, deposit identity and separate fill/refund reconciliation with unresolved outcomes.",
+    "access": "Current official Across API requires configured Bearer access and integratorId. Public chain reads can reconcile a known deposit without sending an action.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/across-bridge/SKILL.md"
+  },
+  {
+    "id": "explorer-diligence",
+    "protocol": "Blockscout",
+    "title": "Inspect token controls and transaction evidence through a read-only explorer",
+    "skill": "galleon-defi-security-token-diligence",
+    "pack": "defi-security-skills",
+    "inputs": [
+      "Chain ID and exact contract/wallet/transaction identity",
+      "Pinned state block and the economic claim to examine",
+      "Required code, proxy, balance/flow and exit evidence"
+    ],
+    "output": "Verified source/implementation correspondence, visible controls and transaction/balance evidence with coverage and freshness limits; no unconditional safety score.",
+    "access": "Optional keyless Blockscout named reads or existing explorer/RPC; shared gateway limits and indexer lag remain explicit.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/091c0cc4a0f024f2c74bf73ca27caed7fd3280f6/packages/security/skills/galleon-defi-security-token-diligence/SKILL.md"
+  },
+  {
+    "id": "prediction-research",
+    "protocol": "Polymarket",
+    "title": "Research prediction markets with bounded public evidence",
+    "skill": "galleon-prediction-market-research",
+    "pack": "defi-prediction-skills",
+    "inputs": [
+      "Exact event/market/condition identity and outcome",
+      "Observation window, source limit and liquidity question",
+      "Resolution terms and comparison requirements"
+    ],
+    "output": "Cited event/market identity, outcome order, bounded orderbook/activity evidence, pricing/liquidity limitations and explicit resolution uncertainty.",
+    "access": "Official Polymarket public APIs or official CLI read commands; no private key, order placement, funding or redemption.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/prediction/skills/galleon-prediction-market-research/SKILL.md"
+  },
+  {
+    "id": "prediction-resolution",
+    "protocol": "Polymarket",
+    "title": "Reconcile prediction market resolution and payout evidence",
+    "skill": "galleon-prediction-market-resolution",
+    "pack": "defi-prediction-skills",
+    "inputs": [
+      "Exact market/condition and outcome token identities",
+      "Resolution rules, disputed outcome or observed status",
+      "Optional public holder/transaction identity"
+    ],
+    "output": "Current resolution state, oracle/dispute/finality evidence and payout/redemption constraints; data evidence is distinct from any actual redemption.",
+    "access": "Official public Polymarket data and onchain reads; no claim/redeem transaction, approval or signing.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/prediction/skills/galleon-prediction-market-resolution/SKILL.md"
+  },
+  {
+    "id": "euler-lending",
+    "protocol": "Euler",
+    "title": "Inspect Euler collateral, debt and account liquidity",
+    "skill": "galleon-euler-lending",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Chain, EVC account and collateral/borrow vaults",
+      "Position size and proposed borrow or exit"
+    ],
+    "output": "Vault and account health, collateral eligibility, oracle/LLTV, borrow liquidity and an unsigned next step.",
+    "access": "Official Euler deployment data, EVC and vault reads; a vault share price does not establish account solvency.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-euler-lending/SKILL.md"
+  },
+  {
+    "id": "sparklend-position",
+    "protocol": "Spark",
+    "title": "Inspect a SparkLend position and reserve limits",
+    "skill": "galleon-sparklend-position",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Chain, SparkLend market and wallet",
+      "Proposed supply, repayment, borrow or withdrawal"
+    ],
+    "output": "SparkLend collateral/debt, health factor, reserve limits and current liquidity, distinct from Spark savings and Morpho vaults.",
+    "access": "Official Spark deployments and read-only Pool/data-provider calls; no financial action.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-sparklend-position/SKILL.md"
+  },
+  {
+    "id": "kamino-lending",
+    "protocol": "Kamino",
+    "title": "Inspect a Kamino lending obligation",
+    "skill": "galleon-kamino-lending",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Solana cluster, market and obligation or wallet",
+      "Reserve mints, proposed amount and risk scenario"
+    ],
+    "output": "Obligation collateral/debt, reserve and oracle freshness, liquidation limits and a bounded unsigned plan.",
+    "access": "Official Kamino API/SDK and Solana RPC reads; identify mints and obligations rather than tickers.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-kamino-lending/SKILL.md"
+  },
+  {
+    "id": "save-lending",
+    "protocol": "Save / Solend",
+    "title": "Inspect a Save or legacy Solend lending position",
+    "skill": "galleon-save-lending",
+    "pack": "defi-lending-skills",
+    "inputs": [
+      "Solana cluster, market and obligation",
+      "Reserve mint and intended borrow or exit"
+    ],
+    "output": "Deployment status, obligation health, reserve liquidity and supported next step with unavailable or legacy state explicit.",
+    "access": "Verified Save/Solend deployment and Solana account reads; product continuity must be established before planning.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lending/skills/galleon-save-lending/SKILL.md"
+  },
+  {
+    "id": "rocket-pool-reth",
+    "protocol": "Rocket Pool",
+    "title": "Compare rETH redemption with a market exit",
+    "skill": "galleon-rocket-pool-reth",
+    "pack": "defi-staking-skills",
+    "inputs": [
+      "Ethereum wallet and rETH amount",
+      "Exit size, destination and freshness limit"
+    ],
+    "output": "rETH/ETH conversion, available protocol redemption liquidity, market comparison and received-asset evidence requirements.",
+    "access": "Official Rocket Pool registry and rETH/DepositPool reads; exchange rate does not guarantee liquid redemption.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/staking/skills/galleon-rocket-pool-reth/SKILL.md"
+  },
+  {
+    "id": "eigenlayer-restaking",
+    "protocol": "EigenLayer",
+    "title": "Inspect delegated restaking and queued withdrawals",
+    "skill": "galleon-eigenlayer-restaking",
+    "pack": "defi-staking-skills",
+    "inputs": [
+      "Chain, staker, strategy and operator",
+      "Withdrawal root or intended restaking exit"
+    ],
+    "output": "Strategy shares, delegation/slashing exposure, withdrawal delay and completion eligibility without assuming a queue is claimable.",
+    "access": "Official EigenLayer contracts and current withdrawal/delegation state; no delegation or withdrawal submission.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/staking/skills/galleon-eigenlayer-restaking/SKILL.md"
+  },
+  {
+    "id": "symbiotic-withdrawals",
+    "protocol": "Symbiotic",
+    "title": "Track a Symbiotic withdrawal through its epoch",
+    "skill": "galleon-symbiotic-withdrawals",
+    "pack": "defi-staking-skills",
+    "inputs": [
+      "Chain, vault and depositor",
+      "Withdrawal epoch and shares or assets"
+    ],
+    "output": "Vault identity, active versus pending balances, epoch eligibility, claim state and returned collateral evidence.",
+    "access": "Official Symbiotic deployment and vault reads; epoch eligibility and actual claim completion stay distinct.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/staking/skills/galleon-symbiotic-withdrawals/SKILL.md"
+  },
+  {
+    "id": "yearn-vault",
+    "protocol": "Yearn",
+    "title": "Inspect a Yearn vault and owner exit limits",
+    "skill": "galleon-yearn-vault",
+    "pack": "defi-yield-skills",
+    "inputs": [
+      "Chain, vault/version and owner",
+      "Share or asset amount to withdraw"
+    ],
+    "output": "Vault identity, share accounting, owner limits, strategy liquidity and loss assumptions with an unsigned exit assessment.",
+    "access": "Official Yearn registry and version-specific vault reads; a conversion preview alone is insufficient.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/yield/skills/galleon-yearn-vault/SKILL.md"
+  },
+  {
+    "id": "spark-savings",
+    "protocol": "Spark / Sky",
+    "title": "Compare Spark or Sky savings conversion and exit",
+    "skill": "galleon-spark-savings",
+    "pack": "defi-yield-skills",
+    "inputs": [
+      "Chain, exact savings product and owner",
+      "Underlying denomination and proposed exit amount"
+    ],
+    "output": "Savings/share conversion, rate assumptions, owner limits, liquidity and the product-specific exit route.",
+    "access": "Official Spark/Sky product deployment and read-only calls; distinguish savings from SparkLend and bridge wrappers.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/yield/skills/galleon-spark-savings/SKILL.md"
+  },
+  {
+    "id": "euler-earn",
+    "protocol": "Euler",
+    "title": "Inspect EulerEarn allocation and withdrawal capacity",
+    "skill": "galleon-euler-earn",
+    "pack": "defi-yield-skills",
+    "inputs": [
+      "Chain, EulerEarn vault and owner",
+      "Shares or assets and desired exit size"
+    ],
+    "output": "Allocator/strategy exposure, fees, share conversion and available owner exit capacity with unresolved liquidity explicit.",
+    "access": "Official EulerEarn vault and strategy reads; allocator access does not make every underlying allocation liquid.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/yield/skills/galleon-euler-earn/SKILL.md"
+  },
+  {
+    "id": "ethena-susde",
+    "protocol": "Ethena",
+    "title": "Check sUSDe cooldown and unstaking eligibility",
+    "skill": "galleon-ethena-susde",
+    "pack": "defi-yield-skills",
+    "inputs": [
+      "Chain, staking contract and owner",
+      "sUSDe shares, USDe amount or existing cooldown"
+    ],
+    "output": "Current cooldown configuration, owner withdrawal state, share conversion and the supported USDe claim path.",
+    "access": "Official Ethena deployment and staking reads; cooldown completion does not establish receipt of USDe.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/yield/skills/galleon-ethena-susde/SKILL.md"
+  },
+  {
+    "id": "ondo-assets",
+    "protocol": "Ondo",
+    "title": "Review an Ondo product's eligibility and settlement",
+    "skill": "galleon-ondo-assets",
+    "pack": "defi-tokenized-assets-skills",
+    "inputs": [
+      "Exact product, chain, token and investor jurisdiction",
+      "Subscription or redemption question and amount"
+    ],
+    "output": "Product-specific eligibility, transfer restrictions, issuer/custody risk and supported subscription/redemption evidence.",
+    "access": "Official issuer documentation and permitted public contract reads; no KYC submission or investor eligibility assertion.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/tokenized-assets/skills/galleon-ondo-assets/SKILL.md"
+  },
+  {
+    "id": "openeden-tbill",
+    "protocol": "OpenEden",
+    "title": "Inspect TBILL eligibility and redemption terms",
+    "skill": "galleon-openeden-tbill",
+    "pack": "defi-tokenized-assets-skills",
+    "inputs": [
+      "Exact TBILL product, chain and holder",
+      "Jurisdiction, amount and redemption question"
+    ],
+    "output": "Investor restrictions, vault/share accounting, NAV timing and subscription/redemption settlement conditions.",
+    "access": "Official OpenEden product terms and permitted public reads; an onchain token balance does not establish redemption eligibility.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/tokenized-assets/skills/galleon-openeden-tbill/SKILL.md"
+  },
+  {
+    "id": "curve-liquidity",
+    "protocol": "Curve",
+    "title": "Inspect Curve pool accounting and an LP exit",
+    "skill": "curve-liquidity",
+    "pack": "lp-skills",
+    "inputs": [
+      "Chain, pool generation/address and LP owner",
+      "LP amount, withdrawal mode and optional gauge custody"
+    ],
+    "output": "Pool/coin identity, balances, gauge custody, expected withdrawal amounts and an unsigned exit plan.",
+    "access": "Official Curve registry, pool ABI and gauge reads; choose the exact pool generation and quote at current state.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lp/skills/curve-liquidity/SKILL.md"
+  },
+  {
+    "id": "balancer-liquidity",
+    "protocol": "Balancer",
+    "title": "Inspect Balancer liquidity and pool exit limits",
+    "skill": "balancer-liquidity",
+    "pack": "lp-skills",
+    "inputs": [
+      "Chain, pool version and pool ID/address",
+      "BPT amount, owner and desired exit assets"
+    ],
+    "output": "Pool/Vault identity, balances, recovery/paused state and version-specific exit quotation and constraints.",
+    "access": "Official Balancer deployment/API and Vault reads; V2 and V3 routing and token accounting differ.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lp/skills/balancer-liquidity/SKILL.md"
+  },
+  {
+    "id": "revert-position",
+    "protocol": "Revert",
+    "title": "Inspect a Revert-managed liquidity position",
+    "skill": "revert-position",
+    "pack": "lp-skills",
+    "inputs": [
+      "Chain, manager/vault and position NFT",
+      "Owner and requested earnings or exit review"
+    ],
+    "output": "Underlying NFT identity, custody/automation permissions, fee/cost accounting and supported withdrawal evidence.",
+    "access": "Official Revert interfaces and verified manager/position reads; analytics do not establish custody or exit readiness.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lp/skills/revert-position/SKILL.md"
+  },
+  {
+    "id": "vfat-sickle",
+    "protocol": "VFAT",
+    "title": "Inspect a VFAT Sickle position and exit dependencies",
+    "skill": "vfat-sickle",
+    "pack": "lp-skills",
+    "inputs": [
+      "Chain, owner, Sickle and farm/gauge",
+      "Position identifier and proposed unstake or exit"
+    ],
+    "output": "Sickle ownership, strategy approvals, gauge balances, rewards and ordered unsigned exit dependencies.",
+    "access": "Official VFAT deployment/source and contract reads; never reuse a third-party Sickle or assume owner-held NFTs.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/b87c1a515ab46326dac5a24de3d794296aaf915d/packages/lp/skills/vfat-sickle/SKILL.md"
+  },
+  {
+    "id": "zerox-swap",
+    "protocol": "0x",
+    "title": "Review a 0x quote and exact allowance target",
+    "skill": "zerox-swap",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Chain, token contracts, taker and base-unit sell amount",
+      "Slippage, recipient and freshness limit"
+    ],
+    "output": "Quote identity, fees, AllowanceHolder/Permit2 target, simulation caveats and an unsigned swap review.",
+    "access": "Official 0x Swap API with its configured API key; credentials and an executable payload grant no signing authority.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/zerox-swap/SKILL.md"
+  },
+  {
+    "id": "lcx-liberty-swap",
+    "protocol": "LCX Liberty DEX",
+    "title": "Compare a swap quote after gas",
+    "skill": "lcx-liberty-swap",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "EVM chain ID, token addresses and raw sell amount",
+      "Public taker and recipient addresses, slippage limit",
+      "LCX_API_KEY configured in the agent environment"
+    ],
+    "output": "An expiring quote with guaranteed minimum output, gas costs, source block and any pricing or liquidity gaps.",
+    "access": "Requires an LCX API key for quote reads. No signer or transaction submission.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/lcx-liberty-swap/SKILL.md"
+  },
+  {
+    "id": "oneinch-swap",
+    "protocol": "1inch",
+    "title": "Review a 1inch swap quote and execution mode",
+    "skill": "oneinch-swap",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Chain, token contracts, base-unit amount, from account and origin EOA",
+      "Classic or intent route and price/expiry limits"
+    ],
+    "output": "Route type, allowances, fees, recipient, minimum output and mode-specific fulfillment evidence.",
+    "access": "Official 1inch API and configured developer access; distinguish classic transaction execution from intent filling.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/oneinch-swap/SKILL.md"
+  },
+  {
+    "id": "cow-order",
+    "protocol": "CoW",
+    "title": "Review a CoW order and settlement evidence",
+    "skill": "cow-order",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Chain, sell/buy tokens, owner and amount",
+      "Order UID or proposed receiver, validity and partial-fill policy"
+    ],
+    "output": "Auction/order identity, signed terms, fees, fill state and actual received assets with cancellation/expiry limits.",
+    "access": "Official CoW quote/orderbook reads; no order signature, placement or cancellation without exact authority.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/cow-order/SKILL.md"
+  },
+  {
+    "id": "jupiter-swap",
+    "protocol": "Jupiter",
+    "title": "Review a Jupiter Swap v2 route",
+    "skill": "jupiter-swap",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Solana cluster, input/output mints and base-unit amount",
+      "Optional taker, recipient and slippage policy"
+    ],
+    "output": "Quote route, fees, executable-versus-quote-only status and Solana transaction validity and settlement checks.",
+    "access": "Official Jupiter Swap v2 API; keyless quote-only access has limits, while execution requires its own current contract.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/jupiter-swap/SKILL.md"
+  },
+  {
+    "id": "relay-bridge",
+    "protocol": "Relay",
+    "title": "Reconcile a Relay cross-chain route",
+    "skill": "relay-bridge",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Origin/destination chain, currencies and recipient",
+      "Amount, request ID or source transaction"
+    ],
+    "output": "Quote/step identity, outstanding dependencies, destination delivery and unresolved or refundable state.",
+    "access": "Official Relay /quote/v2 requires the configured x-api-key; status access is separately scoped. Origin confirmation does not prove destination delivery.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/relay-bridge/SKILL.md"
+  },
+  {
+    "id": "across-bridge",
+    "protocol": "Across",
+    "title": "Review an Across route and destination fill",
+    "skill": "across-bridge",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "Origin/destination chain, tokens, amount and recipient",
+      "Integrator identity and quote/deposit or source transaction"
+    ],
+    "output": "Quote fees/limits, deposit identity, fill deadline and actual destination token/recipient/amount or refund status.",
+    "access": "Current Across API requires configured Bearer access and integratorId; legacy suggested-fees is not the default route.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/across-bridge/SKILL.md"
+  },
+  {
+    "id": "circle-cctp",
+    "protocol": "Circle CCTP",
+    "title": "Track a CCTP message through attestation and mint",
+    "skill": "circle-cctp",
+    "pack": "defi-routing-skills",
+    "inputs": [
+      "CCTP version, source/destination domains and recipient",
+      "Burn transaction or message hash and USDC amount"
+    ],
+    "output": "Burn/message identity, attestation/finality state, destination nonce consumption and actual USDC mint evidence.",
+    "access": "Official Circle attestation API and verified TokenMessenger/MessageTransmitter reads; never equate attestation with a completed mint.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/20c0795af18fc5d36cea8a94eac4d2f6587df212/packages/routing/skills/circle-cctp/SKILL.md"
+  },
+  {
+    "id": "gmx-position",
+    "protocol": "GMX",
+    "title": "Inspect GMX V2 positions and pending requests",
+    "skill": "gmx-position",
+    "pack": "defi-derivatives-skills",
+    "inputs": [
+      "Chain, account, market and collateral token",
+      "Position key or request key and risk scenario"
+    ],
+    "output": "Collateral/margin, funding/borrowing costs, keeper request state and executed/cancelled outcome evidence.",
+    "access": "Official GMX V2 SDK/contracts and reads; request creation is distinct from keeper execution.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/e7cdbc0dc6f8cd089056e579f9d7e4fb2b8b6d83/packages/derivatives/skills/gmx-position/SKILL.md"
+  },
+  {
+    "id": "derive-options",
+    "protocol": "Derive",
+    "title": "Review Derive options risk and margin",
+    "skill": "derive-options",
+    "pack": "defi-derivatives-skills",
+    "inputs": [
+      "Derive subaccount, instrument and expiry",
+      "Existing position or proposed order size and limit"
+    ],
+    "output": "Contract unit/payoff, portfolio margin, collateral, expiry/settlement terms and order/fill evidence requirements.",
+    "access": "Official Derive market reads and explicitly configured account access; no session-key creation or order submission.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/e7cdbc0dc6f8cd089056e579f9d7e4fb2b8b6d83/packages/derivatives/skills/derive-options/SKILL.md"
+  },
+  {
+    "id": "velocity-position",
+    "protocol": "Velocity / Drift",
+    "title": "Check Velocity or legacy Drift position support",
+    "skill": "velocity-position",
+    "pack": "defi-derivatives-skills",
+    "inputs": [
+      "Exact current venue/deployment and Solana account",
+      "Legacy position identity and requested read or exit"
+    ],
+    "output": "Current service status, supported account reads, position/margin evidence and explicit unsupported or legacy boundaries.",
+    "access": "Verify current official Velocity/Drift operating status before relying on legacy SDK endpoints; no inferred migration or live trading support.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/e7cdbc0dc6f8cd089056e579f9d7e4fb2b8b6d83/packages/derivatives/skills/velocity-position/SKILL.md"
+  },
+  {
+    "id": "pendle-boros",
+    "protocol": "Pendle Boros",
+    "title": "Inspect Boros margin and rate exposure",
+    "skill": "pendle-boros",
+    "pack": "defi-derivatives-skills",
+    "inputs": [
+      "Chain, market, account and position",
+      "Rate direction, maturity and margin/risk assumptions"
+    ],
+    "output": "Implied-versus-realized rate exposure, margin, accrued funding and liquidation/settlement constraints.",
+    "access": "Official Boros API/SDK and market/account reads; Boros margin is separate from Pendle V2 PT/YT maturity.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/e7cdbc0dc6f8cd089056e579f9d7e4fb2b8b6d83/packages/derivatives/skills/pendle-boros/SKILL.md"
+  },
+  {
+    "id": "jupiter-perps",
+    "protocol": "Jupiter",
+    "title": "Inspect a Jupiter Perps position and exit request",
+    "skill": "jupiter-perps",
+    "pack": "defi-derivatives-skills",
+    "inputs": [
+      "Solana position, collateral mint and owner",
+      "Market, direction and proposed reduction or close"
+    ],
+    "output": "Position leverage, liquidation/fee assumptions, custody liquidity and request/settlement state.",
+    "access": "Official Jupiter Perps program/IDL and Solana RPC; do not apply swap quote or GMX accounting to this program.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/e7cdbc0dc6f8cd089056e579f9d7e4fb2b8b6d83/packages/derivatives/skills/jupiter-perps/SKILL.md"
+  },
+  {
+    "id": "snapshot-proposal",
+    "protocol": "Snapshot",
+    "title": "Review Snapshot proposal rules and voting evidence",
+    "skill": "snapshot-proposal",
+    "pack": "defi-governance-skills",
+    "inputs": [
+      "Space and proposal ID",
+      "Voter, choice and intended research or prior-vote review"
+    ],
+    "output": "Proposal identity, snapshot block, strategies, choice encoding, vote validity and execution-module boundaries.",
+    "access": "Official Snapshot Hub/GraphQL and space data; an offchain vote result does not prove onchain execution.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/governance/skills/snapshot-proposal/SKILL.md"
+  },
+  {
+    "id": "governor-proposal",
+    "protocol": "Governor / Cactus",
+    "title": "Inspect a Governor proposal and timelock state",
+    "skill": "governor-proposal",
+    "pack": "defi-governance-skills",
+    "inputs": [
+      "Chain, Governor deployment and proposal ID",
+      "Targets, values, calldata and proposal description"
+    ],
+    "output": "Proposal state, clock/quorum, exact operation hash, timelock readiness and execution receipt/state evidence.",
+    "access": "Verified Governor ABI/current contract reads; custom Governor/Cactus deployments require their own exact interface.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/governance/skills/governor-proposal/SKILL.md"
+  },
+  {
+    "id": "safe-transaction",
+    "protocol": "Safe",
+    "title": "Review a Safe transaction and confirmation state",
+    "skill": "safe-transaction",
+    "pack": "defi-governance-skills",
+    "inputs": [
+      "Chain, Safe address and Safe transaction hash or unsigned payload",
+      "Expected recipient, values, operation and nonce"
+    ],
+    "output": "Decoded effects, owner threshold, confirmations, nonce, modules/guards and executed transaction/state evidence.",
+    "access": "Official Safe Transaction Service and onchain Safe reads; a proposed transaction or collected signature is not execution authority.",
+    "procedure": "https://raw.githubusercontent.com/galleonlabs/crypto-defi-skills/27b7cc4478f68dc988bb129a66f8a8f884b76aca/packages/governance/skills/safe-transaction/SKILL.md"
+  }
+]

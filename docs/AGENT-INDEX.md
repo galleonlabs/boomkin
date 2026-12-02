@@ -1,11 +1,12 @@
 # Boomkin documentation index for agents
 
-Boomkin prepares a native Hermes DeFi research profile with reviewed Galleon skills. Start with the human [README](../README.md), then read only the guides needed for the user's task. Repository contributors also read [AGENTS.md](../AGENTS.md).
+Boomkin runs inside Claude Code, Codex and Grok, and can prepare a local Hermes research desk. Start with the human [README](../README.md), then read only the guides needed for the user's task. Repository contributors also read [AGENTS.md](../AGENTS.md).
 
 ## Route the task
 
 | User intent | Read | First command or artifact |
 | --- | --- | --- |
+| Install in an existing agent | [Agent plugin](AGENT-PLUGIN.md) | Host install commands, portable skill, first question and partner fee terms |
 | Try before installation | [Live strategy lab](https://galleonlabs.github.io/boomkin/lab/) | Dated or synthetic daily simulation in the browser |
 | Open the local crypto interface | [Local desk](DESK.md) | `boomkin desk`; scoped HTTP schemas and evidence states |
 | Prepare an agent and model | [Getting started](GETTING-STARTED.md) | `boomkin onboard`; `boomkin doctor --live` |

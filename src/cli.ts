@@ -21,7 +21,10 @@ import { deskAssetsDirectory, deskPort, deskSetupPacks } from "./desk-launch.ts"
 import { createNativeDashboard } from "./desk-model.ts";
 import { terminateOwnedProcess } from "./processes.ts";
 
-const help = `Boomkin — your Hermes DeFi agent.
+const help = `Boomkin — crypto and DeFi research in your agent.
+Install the Claude Code, Codex or Grok Build plugin: https://github.com/galleonlabs/boomkin#get-started
+
+Optional local research commands:
 
 boomkin desk
 boomkin desk --directory ~/.boomkin/hermes --no-open

@@ -143,8 +143,8 @@
       "id": "defi-routing-skills",
       "source": "galleonlabs/crypto-defi-skills",
       "description": "Compare swaps and bridges and track cross-chain settlement.",
-      "version": "0.5.0",
-      "revision": "26cdf0af6d7ff745a1c444e8540df0daf9e7f7e9",
+      "version": "0.5.2",
+      "revision": "20c0795af18fc5d36cea8a94eac4d2f6587df212",
       "skills": [
         "across-bridge",
         "circle-cctp",
@@ -165,8 +165,8 @@
       "id": "defi-derivatives-skills",
       "source": "galleonlabs/crypto-defi-skills",
       "description": "Plan derivatives positions and reconcile venue execution.",
-      "version": "0.2.3",
-      "revision": "cdc0bc484f2594b0d2af2ffb656198fff743b371",
+      "version": "0.2.4",
+      "revision": "e7cdbc0dc6f8cd089056e579f9d7e4fb2b8b6d83",
       "skills": [
         "derive-options",
         "galleon-defi-derivatives",

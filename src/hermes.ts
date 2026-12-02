@@ -5,9 +5,9 @@ import { createHash, randomUUID } from "node:crypto";
 import { isMap, parseDocument } from "yaml";
 import { terminateOwnedProcess } from "./processes.ts";
 
-export const HERMES_VERSION = "0.23.3";
-export const HERMES_COMMIT = "caafe5389ae585ef77387a962aee05b1bcf17029";
-export const HERMES_INSTALLER_SHA256 = "c73dad4dcf7c9ecadb98578e28cc763d23d7be3fa1b513545319038795493214";
+export const HERMES_VERSION = "0.23.6";
+export const HERMES_COMMIT = "a6d60eda2aa6d0bf59189a79647ca8e35600a141";
+export const HERMES_INSTALLER_SHA256 = "8d965a522cc93defb2690c3928591fb0a2a8b85e8ed727efe385cf868a89068a";
 export const HERMES_INSTALLER_URL = `https://raw.githubusercontent.com/NousResearch/hermes-agent/${HERMES_COMMIT}/scripts/install.sh`;
 export type McpServer = { url?: string; command?: string; args?: string[]; headers?: Record<string, string>; env?: Record<string, string>; enabled?: boolean; trust?: string; tools?: { include?: string[]; resources?: boolean; prompts?: boolean }; [key: string]: unknown };
 

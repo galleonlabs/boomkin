@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 · 2026-12-02
+
+- Install Boomkin directly in Claude Code, Codex and Grok Build. The portable skill also works with web-enabled assistants.
+- Compare live Coinbase and Kraken USD spot quotes, and discover 65 source-pinned protocol workflows.
+- Compare standard and opted-in 10 bps partner routes on KyberSwap. The optional unsigned handoff checks the encoded terms before returning them.
+- Update the routing and derivatives procedures for 0x fee verification and Velocity market identification.
+
 ## 0.14.0 · 2026-11-22
 
 - Compare an aggregate USD price with a Coinbase Exchange last trade in the desk. Choose the source for Bitcoin, Ethereum or Solana to capture the venue product, trade ID and timestamp.

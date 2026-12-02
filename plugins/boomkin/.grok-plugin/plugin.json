@@ -1,0 +1,13 @@
+{
+  "name": "boomkin",
+  "version": "0.15.0",
+  "description": "Crypto and DeFi research in your agent. Compare market data, inspect protocol workflows and get fee-disclosed swap routes.",
+  "author": {
+    "name": "Galleon Labs",
+    "url": "https://github.com/galleonlabs"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/galleonlabs/boomkin",
+  "homepage": "https://galleonlabs.github.io/boomkin/",
+  "skills": "./skills/"
+}

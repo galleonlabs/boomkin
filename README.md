@@ -1,45 +1,38 @@
 # Boomkin
 
-**Your open-source DeFi desk.**
+**Ask your agent about crypto. Get the numbers and where they came from.**
 
-Boomkin is a local DeFi research desk. Research an asset, review public wallet costs or test a strategy; sources and run history stay on your computer. Add native [Hermes research](https://github.com/NousResearch/hermes-agent) when you need a model.
+Boomkin gives Claude Code, Codex and Grok Build the same DeFi research tools. Compare a spot price across exchanges, work out what a wallet paid in fees, or inspect how close an Aave loan is to liquidation. Each protocol workflow tells your agent which contracts or endpoints to read, which inputs it needs and what evidence belongs in the answer.
 
-[![Boomkin's local desk: one question, recent research, and asset, wallet and strategy jobs](https://raw.githubusercontent.com/galleonlabs/boomkin/main/docs/assets/boomkin-desk.jpg)](https://galleonlabs.github.io/boomkin/docs/desk/)
-
-**[Try the strategy lab →](https://galleonlabs.github.io/boomkin/lab/)** · [Explore workflows](https://galleonlabs.github.io/boomkin/#workflows) · [Read the docs](https://galleonlabs.github.io/boomkin/docs/)
-
-The browser demo needs no installation. Choose a research rule, compare held-out periods and higher trading costs, and inspect simulated trades using a dated Bitcoin capture, synthetic prices or your own dataset. Uploaded data stays in your browser.
-
-Already use Codex, Claude Code, Cursor, Gemini CLI or GitHub Copilot? [Install a reviewed pack in your existing project](docs/HARNESSES.md), or choose an individual skill from [crypto-defi-skills](https://github.com/galleonlabs/crypto-defi-skills).
-
-[Prepare a first task for your agent](https://galleonlabs.github.io/boomkin/#agent-start): choose a workflow and client, add your public research inputs, then copy a source-pinned setup prompt or download the research brief. Your agent confirms skill discovery and returns the evidence; installation alone is not a completed result.
-
-**65 workflows · 62 providers in discovery · 17 independent packs · 83 reviewed skills**
-
-[![CI](https://github.com/galleonlabs/boomkin/actions/workflows/ci.yml/badge.svg)](https://github.com/galleonlabs/boomkin/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/boomkin)](https://www.npmjs.com/package/boomkin)
-[![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[65 research workflows](docs/WORKFLOWS.md) · [Plugin guide](docs/AGENT-PLUGIN.md) · [Releases](https://github.com/galleonlabs/boomkin/releases)
 
 ## Get started
 
-Use macOS or Linux with [Bun](https://bun.sh) 1.3.12+ and Git. Windows users can use WSL2.
+Pick the assistant you already use. The plugin’s local tools need Node.js 22 or later.
 
-```bash
-bun install -g boomkin@0.14.0
-boomkin desk
-```
+| Host | Install |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add galleonlabs/boomkin` then `claude plugin install boomkin@galleon-boomkin` |
+| Codex | `codex plugin marketplace add galleonlabs/boomkin` then `codex plugin add boomkin@galleon-boomkin` |
+| Grok Build | `grok plugin install 'galleonlabs/boomkin#plugins/boomkin'` |
 
-Choose **Prepare public tools**, then a task. Boomkin installs the three reviewed packs needed for the desk into `~/.boomkin/hermes`, retaining your existing instructions and selections. Public jobs need no model account or funded wallet. The launching terminal owns the local server; Ctrl-C stops it.
-
-Optional model setup opens Hermes's own isolated browser dashboard. Hermes owns sign-in and model selection; explicit research follow-ups use your account and may incur provider usage. The desk installs no background service or scheduler. [Local desk guide and API](docs/DESK.md).
-
-[Native agent chat, profiles and source setup](docs/GETTING-STARTED.md) · [Model connections](docs/CONNECTIONS.md)
+For a chat host that accepts skill instructions, open the [portable skill](plugins/boomkin/skills/boomkin/SKILL.md). It includes a web-only research path.
 
 ## First useful task
 
-Choose **Review a wallet**, supply a public Hyperliquid address and date range, or try the clearly labeled public vault example. Read fees, signed funding and current exposure; expand the source evidence, export the report, then reopen it from Recent research.
+Start a new chat and ask:
 
-**Research an asset** captures public USD marks and their age. For Bitcoin, Ethereum or Solana, choose Coinbase Exchange to compare the aggregate with a timestamped trade from that venue. **Test a strategy** compares a documented daily rule across independently restarted reference and held-out periods at baseline and higher costs. Wallet coverage and simulation assumptions remain visible. Refresh saves a new run without overwriting earlier work. Compare saved captures to see changed observations and coverage; follow-up questions stay tied to the report you selected.
+> Use Boomkin to compare ETH/USD on Coinbase and Kraken. Give me the bid, ask and time for each.
+
+Your agent reads the two exchanges independently and links to each source. If one exchange is unavailable, you see which one answered. The price check needs no wallet, exchange account or API key.
+
+## Fees
+
+Market research and workflow lookup are free of Boomkin fees. For an eligible Base or Ethereum swap you can ask for a standard route, or compare it with a partner route that pays Galleon Labs 10 basis points (0.10%) of the input. On 100 USDC that’s 0.10 USDC. You choose the route and sign in your own wallet. Peer fiat referrals follow Peer’s own program. [Provider terms and treasury](docs/AGENT-PLUGIN.md#partner-terms)
+
+## Optional local tools
+
+For saved research projects and Hermes profiles, install the CLI with `bun install -g boomkin@0.15.0` (Bun 1.3.12+ and Git). The [local desk](docs/DESK.md) and [browser strategy lab](https://galleonlabs.github.io/boomkin/lab/) remain available for previous projects.
 
 ## Start from a research template
 
@@ -149,7 +142,7 @@ Fresh onboarding includes all 17 packs. Repeated `--pack` options choose fewer; 
 ## Updates and recovery
 
 ```bash
-bun install -g boomkin@0.14.0
+bun install -g boomkin@0.15.0
 boomkin check --directory "$HOME/.boomkin/hermes"
 boomkin update --directory "$HOME/.boomkin/hermes"
 boomkin doctor --directory "$HOME/.boomkin/hermes" --live

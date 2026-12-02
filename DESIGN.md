@@ -1,6 +1,6 @@
 # Boomkin design
 
-Boomkin is a local DeFi research desk. Keep the question, inputs, evidence and next action visible. The homepage workbench is a labeled workflow preview; the desk and lab perform the actual jobs.
+Boomkin runs inside the visitor’s agent. The homepage gets them from their host of choice to their first live market comparison. Keep the install command, first question and expected evidence visible together.
 
 ## Source of truth
 
@@ -27,10 +27,6 @@ After changing UI, inspect affected desktop and mobile views, keyboard travel an
 
 ## Existing-agent onboarding
 
-Refine the current identity in Persuade mode, with an Operate-style research brief. The visitor already has an agent and needs a single useful task, its exact reviewed skill, requirements and a first-result prompt.
+Lead with the host picker and one question visitors can ask as soon as they open a chat. Show install commands in copyable code blocks. Keep shell-capable Grok Build and hosted Grok instructions distinct. Use the existing charcoal, paper and acid-yellow palette, with Manrope for text and monospace for commands. Native controls stay at least 16px on mobile.
 
-Use charcoal `#111214` as the canvas, panel `#191a1c`, pale paper `#f3f4ef`, foreground `#f4f5f1`, muted `#a5a8ac`, and acid yellow `#e7f06a` for the next action. Manrope remains the only text face; monospace is reserved for executable commands and the copied prompt. The one bold element is the task-to-evidence brief, not a new decorative illustration.
-
-Desktop: the working brief sits in the hero beside the promise, so the prompt is visible on arrival; the workbench preview follows. Mobile: the introduction leads into one full-width task/agent form. The copied prompt is the primary action directly under the task outcome; research details, the prompt text and the manual install command are disclosures below it. Commands scroll inside their block rather than breaking a URL. Native controls stay at least 16px. Task-specific details are optional and preserved when switching between workflows. No personal input leaves the browser; the downloaded JSON is an agent research brief, not a CLI job input schema.
-
-The source revision, skill version and public access requirements come from the same catalogue as the workflow explorer. First use means the agent discovers the skill and returns an evidenced result; copied instructions alone are not success. Reuse existing charcoal/paper contrast rather than introduce a second palette, font or component system.
+Link the workflow catalog and its protocol-level access requirements from the same page. Visitors can use the optional desk and lab from the docs. No personal inputs belong in the installation path.

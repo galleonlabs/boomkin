@@ -1,6 +1,6 @@
 # Boomkin
 
-Boomkin is a Hermes-first DeFi agent onboarding product with independently published Galleon skill packs across DeFi primitives. Other harness adapters preserve existing skill-only installations.
+Boomkin brings crypto and DeFi research into Claude Code, Codex and Grok Build. The native plugin and the portable skill share one implementation in `plugins/boomkin/`. The optional CLI maintains existing Hermes profiles and research projects.
 Use TypeScript and Bun. Run `bun run gate` before shipping: typecheck, the boundary tests, build, the clean-install smoke and the website build and check. CI's required `check` job runs the same steps.
 
 For product usage or an agent task, start with [README.md](README.md) and [docs/AGENT-INDEX.md](docs/AGENT-INDEX.md). The index routes setup, workflows, providers, evidence and recovery to their focused guides. `llms.txt` provides repository-wide discovery; this file owns contributor instructions.
