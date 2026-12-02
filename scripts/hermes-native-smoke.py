@@ -94,8 +94,8 @@ assert reference['success'] and 'price-check.mjs' in reference['content']
     run([str(python), "-c", '''
 from hermes_constants import get_hermes_home
 from agent.prompt_builder import load_soul_md
-from tools.mcp.registration import _make_tool_filter
-from tools.mcp.config import _interpolate_env_vars
+from tools.mcp_tool_registration import _make_tool_filter
+from tools.mcp_tool_config import _interpolate_env_vars
 import os
 assert str(get_hermes_home()) == os.environ['HERMES_HOME']
 assert 'Boomkin smoke identity' in load_soul_md()
