@@ -26,7 +26,7 @@ Start a fresh session and ask for Boomkin by name. Local helpers use Node 22 or 
 grok plugin install 'galleonlabs/boomkin#plugins/boomkin'
 ```
 
-**Hosted Grok.** Import the [portable skill](https://raw.githubusercontent.com/galleonlabs/boomkin/v0.15.1/plugins/boomkin/skills/boomkin/SKILL.md) into a personal agent with web fetch. It includes a first task and fallback instructions for hosts without a shell. A hosted Grok Bot invite and a listing in a curated host marketplace are separate distribution channels.
+**Hosted Grok.** Import the [portable skill](https://raw.githubusercontent.com/galleonlabs/boomkin/v0.15.2/plugins/boomkin/skills/boomkin/SKILL.md) into a personal agent with web fetch. It includes a first task and fallback instructions for hosts without a shell. A hosted Grok Bot invite and a listing in a curated host marketplace are separate distribution channels.
 
 ## Why these hosts
 

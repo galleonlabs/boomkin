@@ -18,9 +18,8 @@ export function renderWorkflowDocs(entries: readonly Workflow[], packs: readonly
     const pack = packs.find(pack => pack.id === workflow.pack);
     if (!pack) throw new Error(`Workflow has no pack: ${workflow.id}`);
     const source = `https://github.com/${pack.source}/blob/${pack.revision}/${pack.path}/skills/${workflow.skill}/SKILL.md`;
-    const anchors = [slug(workflow.title), legacyAnchors[workflow.id]].filter(Boolean).map(id => `<a id="${id}"></a>`).join('');
-    const explorer = `https://galleonlabs.github.io/boomkin/?workflow=${workflow.id}#workflows`;
-    return `| ${cell(workflow.protocol)} | ${anchors}${cell(workflow.title)}<br>[\`${workflow.id}\`](${explorer}) | [\`${workflow.skill}\`](${source}) |`;
+    const anchors = [`workflow-${workflow.id}`, slug(workflow.title), legacyAnchors[workflow.id]].filter(Boolean).map(id => `<a id="${id}"></a>`).join('');
+    return `| ${cell(workflow.protocol)} | ${anchors}${cell(workflow.title)}<br>[\`${workflow.id}\`](#workflow-${workflow.id}) | [\`${workflow.skill}\`](${source}) |`;
   });
   return `# Protocol workflows
 
@@ -36,7 +35,7 @@ boomkin onboard --workflow aave-health --dry-run
 
 Discovery and preview run locally. The single-workflow command shows its full inputs, expected output, access requirements, skill ID and starting prompt. Onboarding installs the selected skill's complete pack; use a separate \`--directory\` for an isolated profile. From source, use \`bun run boomkin\` in place of \`boomkin\`.
 
-The [interactive explorer](https://galleonlabs.github.io/boomkin/#workflows) searches protocol, task and exact skill names. It offers an individual skill install command for agents you already use, plus a link to share the selected workflow. Direct skill installs follow the library's current \`main\`; links in this table identify the immutable release reviewed by Boomkin.
+Search this page for a protocol or skill name. Each procedure link opens the pinned source. Use the workflow ID below to look up verified inputs in your installed plugin.
 
 ## Find the procedure
 

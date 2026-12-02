@@ -4,7 +4,7 @@
 
 Boomkin gives Claude Code, Codex and Grok Build the same DeFi research tools. Compare a spot price across exchanges, work out what a wallet paid in fees, or inspect how close an Aave loan is to liquidation. Each protocol workflow tells your agent which contracts or endpoints to read, which inputs it needs and what evidence belongs in the answer.
 
-[65 research workflows](docs/WORKFLOWS.md) · [Plugin guide](docs/AGENT-PLUGIN.md) · [Releases](https://github.com/galleonlabs/boomkin/releases)
+[Boomkin on andrewwilkinson.io](https://andrewwilkinson.io/tools/boomkin/) · [65 research workflows](docs/WORKFLOWS.md) · [Plugin guide](docs/AGENT-PLUGIN.md) · [Releases](https://github.com/galleonlabs/boomkin/releases)
 
 ## Get started
 
@@ -32,7 +32,7 @@ Market research and workflow lookup are free of Boomkin fees. For an eligible Ba
 
 ## Optional local tools
 
-For saved research projects and Hermes profiles, install the CLI with `bun install -g boomkin@0.15.1` (Bun 1.3.12+ and Git). The [local desk](docs/DESK.md) and [browser strategy lab](https://galleonlabs.github.io/boomkin/lab/) remain available for previous projects.
+For saved research projects and Hermes profiles, install the CLI with `bun install -g boomkin@0.15.2` (Bun 1.3.12+ and Git). The [local desk](docs/DESK.md) and [local strategy lab](site/docs/strategy.md) remain available for previous projects.
 
 ## Start from a research template
 
@@ -48,7 +48,7 @@ Four reviewed templates cover public wallet cost audits, frozen strategy validat
 
 ## Pick a job
 
-To check whether a token payment arrived, give your agent the expected transfer terms and its transaction hash. The [payment receipt workflow](https://galleonlabs.github.io/boomkin/?workflow=erc20-payment-receipt#agent-start) checks the token, parties, raw amount and block finality.
+To check whether a token payment arrived, give your agent the expected transfer terms and its transaction hash. The [payment receipt workflow](docs/WORKFLOWS.md#workflow-erc20-payment-receipt) checks the token, parties, raw amount and block finality.
 
 ```bash
 boomkin workflows
@@ -72,7 +72,7 @@ Workflow discovery runs locally. Each job names its inputs, expected result and 
 
 ### Read or install the protocol skill
 
-Every listed workflow names an actual `SKILL.md`: inputs, protocol reads, decision steps, failure handling and the evidence needed to finish. Open a workflow in the [explorer](https://galleonlabs.github.io/boomkin/?workflow=aave-health#workflows) to read the exact skill version reviewed by Boomkin. Its individual install command also works in an agent you already use:
+Every listed workflow names an actual `SKILL.md`: inputs, protocol reads, decision steps, failure handling and the evidence needed to finish. Open a workflow in the [workflow guide](docs/WORKFLOWS.md#workflow-aave-health) to read the exact skill version reviewed by Boomkin. Its individual install command also works in an agent you already use:
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
@@ -142,7 +142,7 @@ Fresh onboarding includes all 17 packs. Repeated `--pack` options choose fewer; 
 ## Updates and recovery
 
 ```bash
-bun install -g boomkin@0.15.1
+bun install -g boomkin@0.15.2
 boomkin check --directory "$HOME/.boomkin/hermes"
 boomkin update --directory "$HOME/.boomkin/hermes"
 boomkin doctor --directory "$HOME/.boomkin/hermes" --live

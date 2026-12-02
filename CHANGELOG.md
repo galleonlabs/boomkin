@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.2 · 2026-12-02
+
+- The product page and install buttons moved to [andrewwilkinson.io/tools/boomkin/](https://andrewwilkinson.io/tools/boomkin/). Old Pages links open the new page or the matching GitHub guide. Existing agent data feeds keep their URLs.
+
 ## 0.15.1 · 2026-12-02
 
 - Run the packaged helper through a symlinked host cache or temporary directory. Verified from each public host installation.

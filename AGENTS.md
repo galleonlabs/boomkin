@@ -15,7 +15,7 @@ For product usage or an agent task, start with [README.md](README.md) and [docs/
 | Provider discovery, cost/authority metadata and public MCP probes | `catalog/providers.json`, `src/provider-catalog.ts`, `src/mcp-discovery.ts`; `docs/PROVIDERS.md` |
 | Pack selection, source pins and copied-file integrity | `catalog/skills.json`, `src/core.ts`, `src/source.ts`, `src/integrity.ts`; `docs/UPDATES.md` |
 | Workflow definitions and saved research runs | `catalog/workflows.json`, `src/workflows.ts`, `src/projects.ts`; `docs/WORKFLOWS.md` and `docs/PROJECTS.md` |
-| Website, browser lab and static delivery | `site/`, `scripts/build-site.ts`, `scripts/check-site.ts`; `docs/WEBSITE.md` |
+| Legacy Pages redirects, local lab and static delivery | `site/`, `scripts/build-site.ts`, `scripts/check-site.ts`; `docs/WEBSITE.md` |
 | Human onboarding and agent documentation | `README.md`, `docs/GETTING-STARTED.md`, `docs/AGENT-INDEX.md`, `llms.txt`; retain existing incoming anchors |
 | Change-specific checks | `CONTRIBUTING.md#work-locally`; `package.json` owns commands and `.github/workflows/` owns CI |
 

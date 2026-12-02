@@ -17,6 +17,7 @@ output/
 .DS_Store
 .boomkin/
 site-dist/
+site-preview/
 !site/assets/
 !site/assets/**
 !docs/assets/

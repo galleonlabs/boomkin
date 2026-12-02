@@ -3,7 +3,7 @@
 Open Boomkin in your browser, choose a question and keep the result with its sources. Market snapshots, public Hyperliquid wallet reviews and daily strategy tests work without a model account or funded wallet.
 
 ```bash
-bun install -g boomkin@0.15.1
+bun install -g boomkin@0.15.2
 boomkin desk
 ```
 
@@ -66,7 +66,7 @@ The desk's narrow HTTP API is for the launched local session. Use its base origi
 | `GET /api/projects/<name>/runs/<id>/compare?baseline=<earlier-id>` | Compare saved observations with explicit gaps and source changes |
 | `POST /api/projects/<name>/followup` | `{question, maxTurns?, runId?}`; explicit native research, default bounded turns |
 
-Wallet inputs: `account`, UTC `startTime`/`endTime`, optional `network` (`mainnet`/`testnet`) and `maxPages` (1–50). Market input: `asset` (exact CoinGecko ID). Strategy inputs: `asset`, `days` (91–365), `template` (`buy-and-hold`, `weekly-dca`, `sma-10`, `sma-30`), `initialCashUsd`, `feeBps`, `slippageBps`, optional funded-DCA `amountUsd`, `datasetSource` (`live`, `bundled`, `upload`) and an uploaded `dataset` when selected. [Daily dataset and modeling contract](https://galleonlabs.github.io/boomkin/docs/strategy/).
+Wallet inputs: `account`, UTC `startTime`/`endTime`, optional `network` (`mainnet`/`testnet`) and `maxPages` (1–50). Market input: `asset` (exact CoinGecko ID). Strategy inputs: `asset`, `days` (91–365), `template` (`buy-and-hold`, `weekly-dca`, `sma-10`, `sma-30`), `initialCashUsd`, `feeBps`, `slippageBps`, optional funded-DCA `amountUsd`, `datasetSource` (`live`, `bundled`, `upload`) and an uploaded `dataset` when selected. [Daily dataset and modeling contract](https://github.com/galleonlabs/boomkin/blob/main/site/docs/strategy.md).
 
 Run states are `queued`, `running`, `complete`, `partial`, `failed`, `cancelled` and `interrupted`. Errors use `{error: {message}}` with an appropriate non-success HTTP status. A successful HTTP start response is a queued run, not a completed result. [src/desk.ts](https://github.com/galleonlabs/boomkin/blob/main/src/desk.ts) owns the exact request validation and saved desk schema.
 

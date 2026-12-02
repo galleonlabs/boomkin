@@ -7,7 +7,7 @@ Boomkin runs inside Claude Code, Codex and Grok, and can prepare a local Hermes 
 | User intent | Read | First command or artifact |
 | --- | --- | --- |
 | Install in an existing agent | [Agent plugin](AGENT-PLUGIN.md) | Host install commands, portable skill, first question and partner fee terms |
-| Try before installation | [Live strategy lab](https://galleonlabs.github.io/boomkin/lab/) | Dated or synthetic daily simulation in the browser |
+| Run a strategy simulation | [Local strategy lab](../site/docs/strategy.md) | Dated or synthetic daily simulation in the browser |
 | Open the local crypto interface | [Local desk](DESK.md) | `boomkin desk`; scoped HTTP schemas and evidence states |
 | Prepare an agent and model | [Getting started](GETTING-STARTED.md) | `boomkin onboard`; `boomkin doctor --live` |
 | Choose a protocol job | [Workflows](WORKFLOWS.md) | `boomkin workflows --workflow <id> --json` |

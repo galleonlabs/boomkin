@@ -2,7 +2,7 @@
 
 Bug reports, documentation improvements, provider fixes and focused pull requests are welcome. You do not need a funded wallet or a paid model account to work on Boomkin.
 
-[Try Boomkin](https://galleonlabs.github.io/boomkin/lab/) · [Get started](docs/GETTING-STARTED.md) · [Report a bug](https://github.com/galleonlabs/boomkin/issues) · [Security policy](SECURITY.md)
+[Try Boomkin](https://andrewwilkinson.io/tools/boomkin/) · [Get started](docs/GETTING-STARTED.md) · [Report a bug](https://github.com/galleonlabs/boomkin/issues) · [Security policy](SECURITY.md)
 
 ## Find the right home
 

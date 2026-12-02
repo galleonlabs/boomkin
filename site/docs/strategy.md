@@ -2,7 +2,7 @@
 
 The strategy pack runs a deterministic daily spot simulation locally. It compares buy-and-hold, scheduled buys and a moving-average rule, with explicit price provenance, trading costs and a same-flow benchmark.
 
-[Open the browser lab](../../lab/) to run the same engine without an installation. It includes a dated Bitcoin price capture and a labeled synthetic fixture. Uploaded datasets stay in your browser.
+To use the browser lab from a source checkout, run `bun install --frozen-lockfile` and `bun run preview:lab`, then open `http://127.0.0.1:4177/boomkin/lab/`. It includes a dated Bitcoin price capture and a labeled synthetic fixture. Uploaded datasets stay in your browser.
 
 ## Install the standalone pack
 

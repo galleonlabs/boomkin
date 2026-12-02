@@ -9,7 +9,7 @@ For Claude Code, Codex or Grok Build, [install the Boomkin plugin and ask for a 
 Use macOS or Linux with [Bun](https://bun.sh) 1.3.12+ and Git. Keep Bun's global bin directory on your shell path. Windows users can use WSL2; an existing native Windows Hermes installation can also be reused through its official flow.
 
 ```bash
-bun install -g boomkin@0.15.1
+bun install -g boomkin@0.15.2
 boomkin desk
 ```
 
@@ -23,7 +23,7 @@ For Claude Code, Codex, Cursor, Gemini CLI or another Agent Skills host, install
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position
 ```
 
-Open a job in the [workflow explorer](https://galleonlabs.github.io/boomkin/?workflow=aave-health#workflows) to read its full procedure, required inputs and exact reviewed source. The direct installer follows `main`; Boomkin installs pinned pack releases. [Harness setup](HARNESSES.md) covers full-pack installs and discovery locations.
+Open a job in the [workflow guide](WORKFLOWS.md#workflow-aave-health) to read its full procedure, required inputs and exact reviewed source. The direct installer follows `main`; Boomkin installs pinned pack releases. [Harness setup](HARNESSES.md) covers full-pack installs and discovery locations.
 
 ## Native agent chat
 

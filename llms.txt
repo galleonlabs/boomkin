@@ -6,12 +6,14 @@ The source-controlled catalogs own the current workflow, pack, skill and provide
 
 ## Start here
 
+- [Boomkin product page](https://andrewwilkinson.io/tools/boomkin/): choose your agent and install.
+
 - [Native plugin, portable skill and commercial terms](https://github.com/galleonlabs/boomkin/blob/main/docs/AGENT-PLUGIN.md)
 
 - [README](https://github.com/galleonlabs/boomkin/blob/main/README.md): installation and first public-data task.
 - [Agent documentation index](https://github.com/galleonlabs/boomkin/blob/main/docs/AGENT-INDEX.md): task routing, authoritative artifacts and operating boundaries.
 - [Repository instructions](https://github.com/galleonlabs/boomkin/blob/main/AGENTS.md): contributor ownership and required checks.
-- [Live strategy lab](https://galleonlabs.github.io/boomkin/lab/): local browser simulation with dated or synthetic daily observations.
+- [Local strategy lab](https://github.com/galleonlabs/boomkin/blob/main/site/docs/strategy.md): local browser simulation with dated or synthetic daily observations.
 
 ## Task guides
 
