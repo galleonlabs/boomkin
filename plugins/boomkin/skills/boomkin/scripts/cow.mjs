@@ -1,4 +1,5 @@
 // CoW Ethereum order-book quotes only. No order creation or signing endpoint.
+import { setTimeout as wait } from 'node:timers/promises';
 import { BPS, TREASURY } from './swap.mjs';
 
 const endpoint = 'https://api.cow.fi/mainnet/api/v1/quote';
@@ -73,8 +74,12 @@ async function quoteOnce([chain, sellToken, buyToken, raw, wallet, mode], read) 
 
 export async function cowQuote(args, read) {
   if (!Array.isArray(args) || args.length !== 6) throw new Error('Expected CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT WALLET standard|partner.');
+  const started = performance.now();
   const chosen = await quoteOnce(args,read);
   if (chosen.mode === 'standard') return chosen;
+  // The public Ethereum order book permits one quote request per second.
+  const delay = 1010 - (performance.now() - started);
+  if (delay > 0) await wait(delay);
   const standardComparison = await quoteOnce([...args.slice(0,5),'standard'],read);
   if (Date.parse(chosen.expiresAt) <= Date.now()) throw new Error('Partner quote expired during comparison.');
   return {...chosen, standardComparison};
