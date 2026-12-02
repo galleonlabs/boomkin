@@ -32,7 +32,7 @@ Market research and workflow lookup are free of Boomkin fees. For an eligible Ba
 
 ## Optional local tools
 
-For saved research projects and Hermes profiles, install the CLI with `bun install -g boomkin@0.15.0` (Bun 1.3.12+ and Git). The [local desk](docs/DESK.md) and [browser strategy lab](https://galleonlabs.github.io/boomkin/lab/) remain available for previous projects.
+For saved research projects and Hermes profiles, install the CLI with `bun install -g boomkin@0.15.1` (Bun 1.3.12+ and Git). The [local desk](docs/DESK.md) and [browser strategy lab](https://galleonlabs.github.io/boomkin/lab/) remain available for previous projects.
 
 ## Start from a research template
 
@@ -142,7 +142,7 @@ Fresh onboarding includes all 17 packs. Repeated `--pack` options choose fewer; 
 ## Updates and recovery
 
 ```bash
-bun install -g boomkin@0.15.0
+bun install -g boomkin@0.15.1
 boomkin check --directory "$HOME/.boomkin/hermes"
 boomkin update --directory "$HOME/.boomkin/hermes"
 boomkin doctor --directory "$HOME/.boomkin/hermes" --live

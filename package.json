@@ -1,6 +1,6 @@
 {
   "name": "boomkin",
-  "version": "0.15.0",
+  "version": "0.15.1",
   "description": "Crypto and DeFi research in your agent. Compare market data, inspect protocol workflows and get fee-disclosed swap routes.",
   "type": "module",
   "license": "MIT",

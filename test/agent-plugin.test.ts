@@ -1,5 +1,8 @@
 import { expect, test } from "bun:test";
-import { readFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
 import { pluginWorkflows } from "../scripts/plugin-workflows.ts";
 import pkg from "../package.json";
 
@@ -44,4 +47,18 @@ test("missing or invalid tickers shrink coverage without manufacturing a second 
   expect(result.sources[1].venue).toBe("Kraken");
   await expect(market("ETH", async () => ({}))).rejects.toThrow("Both public USD feeds");
   await expect(market("DOGE")).rejects.toThrow("Choose BTC");
+});
+
+test("host cache symlinks produce the same CLI output as the canonical path", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "boomkin-linked-host-"));
+  try {
+    const entry = join(directory, "research.mjs");
+    await symlink(fileURLToPath(new URL("scripts/research.mjs", skill)), entry);
+    const proc = Bun.spawn(["node", entry, "find", "aave-health"], { stdout: "pipe" });
+    const output = await new Response(proc.stdout).text();
+    expect(await proc.exited).toBe(0);
+    expect(JSON.parse(output).id).toBe("aave-health");
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });

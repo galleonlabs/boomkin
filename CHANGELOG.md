@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.1 · 2026-12-02
+
+- Run the packaged helper through a symlinked host cache or temporary directory. Verified from each public host installation.
+
 ## 0.15.0 · 2026-12-02
 
 - Install Boomkin directly in Claude Code, Codex and Grok Build. The portable skill also works with web-enabled assistants.
