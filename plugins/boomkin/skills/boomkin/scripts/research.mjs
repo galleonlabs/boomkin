@@ -1,5 +1,6 @@
 // Node 22+, no installed dependencies. Each external read has a fixed provider origin.
 import { readFile } from 'node:fs/promises';
+import { existsSync, realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { swapQuote, prepareSwap } from './swap.mjs';
 import { cowQuote } from './cow.mjs';
@@ -60,7 +61,10 @@ async function run([command, ...args]) {
   throw new Error('Use market SYMBOL | find TASK | cow-quote ethereum TOKEN_IN TOKEN_OUT RAW_AMOUNT WALLET standard|partner | quote CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT standard|partner | prepare CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT standard|partner WALLET MIN_RAW_OUT SLIPPAGE_BPS.');
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// Node resolves symlinks for import.meta.url by default, while argv keeps the
+// spelling supplied by the host (including macOS /var and /private/var).
+const entry = process.argv[1];
+if (entry && existsSync(entry) && [entry, realpathSync(entry)].some(path => pathToFileURL(path).href === import.meta.url)) {
   try { console.log(JSON.stringify(await run(process.argv.slice(2)), null, 2)); }
   catch (err) { console.error(err.message); process.exitCode = 1; }
 }
