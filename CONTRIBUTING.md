@@ -32,7 +32,7 @@ Cover new behaviour with the user journey it changes: extend `scripts/smoke.ts` 
 | Native Hermes integration | `python3 scripts/hermes-native-smoke.py --hermes /absolute/path/to/hermes`; CI exercises the reviewed runtime |
 | Local desk | `bun run build`; `bun run boomkin desk --no-open --directory /absolute/test/profile`; inspect first use, all three jobs, sources, exports, cancel/restart and desktop/mobile behavior |
 | Documentation or website | `bun run check` rejects a `boomkin` example the CLI would refuse, a count, version or commit that differs from the catalogs and code, and a skill, script, file, link or anchor that does not exist. Regenerate the workflow guide after catalog changes with `bun scripts/workflow-docs.ts --write`, then run `bun run build:site` and `bun run check:site` for rendered guides and links |
-| Public website interaction | Inspect affected desktop/mobile views, search or lab controls, browser errors and exact public serving revision; see [WEBSITE.md](docs/WEBSITE.md) |
+| Product page migration | Follow the legacy homepage, guide and workflow links, check the public release revision, and exercise the local lab when its source changes. See [WEBSITE.md](docs/WEBSITE.md). |
 
 The native smoke uses a temporary profile and local mock MCP. Its optional `--public` flag adds keyless CoinGecko discovery. Validation must not authenticate paid services, call a model, create a wallet or submit a financial action.
 
