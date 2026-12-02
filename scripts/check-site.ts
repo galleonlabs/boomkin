@@ -1,50 +1,37 @@
-import {readFile,readdir,stat} from 'node:fs/promises';
-import {join,resolve,extname} from 'node:path';
-import {parseProviderCatalog} from '../src/provider-catalog.ts';
-import {providers as nativeProviders} from '../src/onboarding.ts';
-const root=resolve(import.meta.dir,'../site-dist'),base=process.env.SITE_BASE??'/boomkin/';
-async function files(directory:string):Promise<string[]>{const items=await readdir(directory,{withFileTypes:true});return(await Promise.all(items.map(item=>item.isDirectory()?files(join(directory,item.name)):[join(directory,item.name)]))).flat();}
-const pages=(await files(root)).filter(path=>path.endsWith('.html'));
-let links=0;
-for(const page of pages){
-  const html=await readFile(page,'utf8');
-  if(html.includes('@@'))throw new Error(`Unresolved template in ${page}`);
-  if(!html.includes('<title>')||!html.includes('name="viewport"')||!html.includes('lang="en"'))throw new Error(`Missing page metadata in ${page}`);
-  if(!page.endsWith('social.html')){
-    const origin=(process.env.SITE_ORIGIN??'https://galleonlabs.github.io/boomkin').replace(/\/$/,'');
-    const canonical=`${origin}/${page.slice(root.length+1).replace(/index\.html$/,'')}`;
-    const description=html.match(/name="description" content="([^"]+)"/)?.[1];
-    const ogTitle=html.match(/property="og:title" content="([^"]+)"/)?.[1];
-    const ogDescription=html.match(/property="og:description" content="([^"]+)"/)?.[1];
-    if(!description||!ogTitle||!ogDescription||!html.includes('property="og:type" content="website"'))throw new Error(`Missing page metadata in ${page}`);
-    if(!html.includes(`rel="canonical" href="${canonical}"`)||!html.includes(`property="og:url" content="${canonical}"`)||!html.includes(`property="og:image" content="${origin}/assets/social.png"`))throw new Error(`Canonical or Open Graph URL mismatch in ${page}`);
+import { readFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { runInNewContext } from "node:vm";
+import { homepage, githubFile, redirects } from "./pages-migration.ts";
+import workflows from "../catalog/workflows.json";
+import pkg from "../package.json";
+
+const root = resolve(import.meta.dir, "../site-dist");
+const read = (path: string) => readFile(resolve(root, path), "utf8");
+let rootHtml = "";
+for (const [path, target] of redirects) {
+  const html = await read(path.endsWith(".html") ? path : path + "index.html");
+  if (!html.includes(`<link rel="canonical" href="${target}">`) || !html.includes(`content="0; url=${target}"`) || !html.includes(`<a href="${target}">`)) {
+    throw new Error(`Missing destination or fallback for /${path}`);
   }
-  const url=new URL('https://check.local'+base+page.slice(root.length+1).replace(/index\.html$/,''));
-  for(const [,value] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
-    const target=new URL(value,url);
-    if(target.origin!==url.origin)continue;
-    if(!target.pathname.startsWith(base))throw new Error(`Link escapes site base: ${value} in ${page}`);
-    let relative=decodeURIComponent(target.pathname.slice(base.length));
-    if(!extname(relative))relative=join(relative,'index.html');
-    const full=resolve(root,relative);
-    if(!full.startsWith(root+'/'))throw new Error(`Unsafe site path: ${value}`);
-    try{if(!(await stat(full)).isFile())throw new Error();}catch{throw new Error(`Broken internal link: ${value} in ${page}`);}
-    if(target.hash&&full.endsWith('.html')){
-      const destination=full===page?html:await readFile(full,'utf8');
-      const id=decodeURIComponent(target.hash.slice(1));
-      if(!destination.includes(`id="${id}"`))throw new Error(`Broken fragment: ${value} in ${page}`);
-    }
-    links++;
-  }
+  if (target.startsWith(githubFile(""))) await readFile(resolve(import.meta.dir, "..", target.slice(githubFile("").length)));
+  if (!path) rootHtml = html;
 }
-const release=JSON.parse(await readFile(join(root,'release.json'),'utf8'));
-if(!/^[a-f0-9]{40}$/.test(release.strategy.revision))throw new Error('Strategy vendor source must pin a released commit');
-const data=JSON.parse(await readFile(join(root,'assets/catalog.json'),'utf8'));
-for(const workflow of data.workflows){
-  const pack=data.packs.find((pack:{id:string;skills:string[]})=>pack.id===workflow.pack&&pack.skills.includes(workflow.skill));
-  if(!pack)throw new Error(`Workflow has no reviewed skill: ${workflow.id}`);
+function follow(search: string, hash: string) {
+  let result = "";
+  const script = rootHtml.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+  if (!script) throw new Error("Missing legacy workflow routing");
+  runInNewContext(script, { URLSearchParams, location: { search, hash, replace(value: string) { result = value; } } });
+  return result;
 }
-const providers=parseProviderCatalog(JSON.parse(await readFile(join(root,'assets/providers.json'),'utf8')));
-const connections=providers.providers.flatMap(provider=>provider.integration.connection?[provider.integration.connection]:[]).sort();
-if(JSON.stringify(connections)!==JSON.stringify([...Object.keys(nativeProviders),'coinbase'].sort()))throw new Error('Published provider connections differ from native setup');
-console.log(`${pages.length} pages; ${links} local links/assets; reviewed workflow packs and strategy provenance valid`);
+const guide = await readFile(resolve(import.meta.dir, "../docs/WORKFLOWS.md"), "utf8");
+for (const { id } of workflows.workflows) {
+  if (follow("?workflow=" + id, "#workflows") !== githubFile("docs/WORKFLOWS.md") + "#workflow-" + id || !guide.includes(`id="workflow-${id}"`)) throw new Error(`Broken workflow destination for ${id}`);
+}
+if (follow("?workflow=https://example.net", "") !== homepage) throw new Error("Unknown workflows must go to the product page");
+const release = JSON.parse(await read("release.json"));
+if (release.version !== pkg.version || release.homepage !== homepage || !/^[0-9a-f]{40}$/.test(release.revision)) throw new Error("Invalid migration release manifest");
+for (const path of ["assets/catalog.json","assets/providers.json"]) {
+  const data = JSON.parse(await read(path));
+  if (data.revision !== release.revision || data.release !== pkg.version) throw new Error(`Stale feed: ${path}`);
+}
+console.log(`Verified ${redirects.size} redirects, ${workflows.workflows.length} workflow links and release feeds.`);

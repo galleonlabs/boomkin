@@ -1,6 +1,6 @@
 {
   "name": "boomkin",
-  "version": "0.15.1",
+  "version": "0.15.2",
   "description": "Crypto and DeFi research in your agent. Compare market data, inspect protocol workflows and get fee-disclosed swap routes.",
   "type": "module",
   "license": "MIT",
@@ -16,7 +16,8 @@
     "smoke": "bun scripts/smoke.ts",
     "build:site": "bun scripts/build-site.ts",
     "serve:site": "bun scripts/serve-site.ts",
-    "check:site": "bun scripts/check-site.ts"
+    "check:site": "bun scripts/check-site.ts",
+    "preview:lab": "bun scripts/build-preview.ts && bun scripts/serve-site.ts --preview"
   },
   "dependencies": {
     "skills": "1.10.0",
@@ -48,7 +49,7 @@
     "type": "git",
     "url": "git+https://github.com/galleonlabs/boomkin.git"
   },
-  "homepage": "https://galleonlabs.github.io/boomkin/",
+  "homepage": "https://andrewwilkinson.io/tools/boomkin/",
   "bugs": {
     "url": "https://github.com/galleonlabs/boomkin/issues"
   },

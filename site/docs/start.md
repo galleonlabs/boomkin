@@ -11,7 +11,7 @@ Want to explore first? [Open the strategy lab](../lab/) in your browser. Compare
 Use macOS or Linux with [Bun](https://bun.sh) and Git. Windows users can use WSL2.
 
 ```bash
-bun install -g boomkin@0.15.1
+bun install -g boomkin@0.15.2
 boomkin desk
 ```
 
@@ -47,7 +47,7 @@ Use the same `--directory` in later commands. Existing instructions and unrelate
 
 ## Bring a skill to your existing agent
 
-Each workflow opens a real protocol procedure, including what to read, how to decide and what evidence completes the job. The [workflow explorer](https://galleonlabs.github.io/boomkin/?workflow=aave-health#workflows) links to the exact skill reviewed by Boomkin and offers an individual install command:
+Each workflow opens a real protocol procedure, including what to read, how to decide and what evidence completes the job. The [workflow guide](../../docs/WORKFLOWS.md#workflow-aave-health) links to the exact skill reviewed by Boomkin and offers an individual install command:
 
 ```bash
 npx skills add galleonlabs/crypto-defi-skills --skill galleon-aave-position

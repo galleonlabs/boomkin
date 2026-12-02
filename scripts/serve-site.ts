@@ -1,5 +1,5 @@
 import {resolve,join,extname} from 'node:path';
-const root=resolve(import.meta.dir,'../site-dist');
+const root=resolve(import.meta.dir,process.argv.includes('--preview') ? '../site-preview' : '../site-dist');
 const base=process.env.SITE_BASE??'/boomkin/';
 const server=Bun.serve({hostname:'127.0.0.1',port:Number(process.env.SITE_PORT??4177),async fetch(request){
   const path=decodeURIComponent(new URL(request.url).pathname);
