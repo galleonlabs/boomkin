@@ -10,7 +10,7 @@ function render(markdown: string) {
 
 test('fenced code preserves indentation, literal entities, quotes and blank lines', () => {
   const html = render('```bash\n  echo "&amp; <tag>"\n\n```');
-  expect(html).toContain('>  echo &quot;&amp;amp; &lt;tag&gt;&quot;\n</code>');
+  expect(html).toContain('>  echo &quot;&amp;amp; &lt;tag&gt;&quot;\n\n</code>');
   expect(html).toContain('aria-label="Copy Shell code"');
   expect(html).toContain('data-copy-exact');
 });

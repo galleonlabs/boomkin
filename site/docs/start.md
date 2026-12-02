@@ -1,6 +1,8 @@
 # Your first DeFi job
 
-Research an asset, review public wallet costs or test a strategy in your local browser desk. Keep each result with its sources and reopen your research later.
+For Claude Code, Codex or Grok, [install the agent plugin or portable skill](../../docs/AGENT-PLUGIN.md), then ask Boomkin to compare ETH/USD on Coinbase and Kraken with the bid, ask, time and source on each venue. The plugin uses your agent’s existing model. The first market comparison uses public data and needs no wallet.
+
+For a local browser desk, follow the setup below to research assets, review public wallet costs and save each result with its sources.
 
 Want to explore first? [Open the strategy lab](../lab/) in your browser. Compare a moving-average rule, scheduled buys and buy-and-hold on a dated Bitcoin capture or labeled synthetic data. No installation or account is needed for the lab.
 
@@ -9,7 +11,7 @@ Want to explore first? [Open the strategy lab](../lab/) in your browser. Compare
 Use macOS or Linux with [Bun](https://bun.sh) and Git. Windows users can use WSL2.
 
 ```bash
-bun install -g boomkin@0.14.0
+bun install -g boomkin@0.15.0
 boomkin desk
 ```
 

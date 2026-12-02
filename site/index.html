@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Boomkin | Local DeFi research</title>
-  <meta name="description" content="Research assets, review wallet costs and test strategies locally. Native Hermes and independent Galleon skill packs.">
+  <title>Boomkin | DeFi research in your agent</title>
+  <meta name="description" content="Install Boomkin in Claude Code, Codex or Grok. Compare live spot prices, inspect swap quotes and find reviewed DeFi workflows.">
   <meta name="theme-color" content="#111214"><meta name="color-scheme" content="dark light">
-  <link rel="canonical" href="@@ORIGIN@@/"><meta property="og:title" content="Boomkin | Local DeFi research"><meta property="og:description" content="Research assets, review wallet costs and test strategies on your computer."><meta property="og:type" content="website"><meta property="og:url" content="@@ORIGIN@@/"><meta property="og:image" content="@@ORIGIN@@/assets/social.png">
+  <link rel="canonical" href="@@ORIGIN@@/"><meta property="og:title" content="Boomkin | DeFi research in your agent"><meta property="og:description" content="Use Boomkin in Claude Code, Codex or Grok to compare live markets and inspect swap quotes."><meta property="og:type" content="website"><meta property="og:url" content="@@ORIGIN@@/"><meta property="og:image" content="@@ORIGIN@@/assets/social.png">
   <link rel="icon" href="@@BASE@@assets/favicon.svg" type="image/svg+xml"><link rel="preload" href="@@BASE@@assets/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="@@BASE@@assets/style.css">
   <script type="module" src="@@BASE@@assets/app.js"></script>
   <script type="module" src="@@BASE@@assets/onboarding.js"></script>
@@ -13,15 +13,53 @@
 <body>
 
   <a class="skip" href="#main">Skip to content</a>
-  <header class="header"><a class="wordmark" href="@@BASE@@" aria-label="Boomkin home">boomkin<span class="brand-mark" aria-hidden="true"></span></a><nav aria-label="Main navigation"><a href="#workflows">Workflows</a><a href="@@BASE@@lab/">Strategy lab</a><a href="@@BASE@@docs/">Docs</a><a class="nav-source" href="https://github.com/galleonlabs/boomkin">GitHub <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg></a></nav></header>
+  <header class="header"><a class="wordmark" href="@@BASE@@" aria-label="Boomkin home">boomkin<span class="brand-mark" aria-hidden="true"></span></a><nav aria-label="Main navigation"><a href="#install">Install</a><a href="#workflows">Workflows</a><a href="@@BASE@@lab/">Strategy lab</a><a href="@@BASE@@docs/">Docs</a><a class="nav-source" href="https://github.com/galleonlabs/boomkin">GitHub <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg></a></nav></header>
   <main id="main">
-    <section class="hero wrap">
+    <section class="hero wrap" id="start">
       <div class="hero-agent">
         <div class="hero-intro">
-          <h1>A DeFi research desk for your agent.</h1>
-          <p class="hero-copy">Reviewed skills for wallet costs, market evidence and strategy tests, in the agent you already use. Pick a task, paste the prompt and get back sources with their coverage limits.</p>
-          <div class="hero-links"><a class="button secondary" href="#start">Get the local desk</a><a class="hero-lab text-link" href="@@BASE@@lab/">Try the strategy lab <span aria-hidden="true">↗</span></a></div>
-          <p class="hero-note">The desk keeps sources and run history on your computer. <a href="@@BASE@@docs/harnesses/">How skills fit your agent</a></p>
+          <h1>DeFi research in your agent.</h1>
+          <p class="hero-copy">Compare live prices across exchanges, check lending risk and inspect swap quotes in Claude Code, Codex or Grok.</p>
+        </div>
+        <div class="plugin-install" id="install">
+          <h2>Install Boomkin</h2>
+          <fieldset class="host-picker">
+            <legend class="sr-only">Choose your agent</legend>
+            <label><input type="radio" class="sr-only" name="install-host" id="host-claude" checked>Claude Code</label>
+            <label><input type="radio" class="sr-only" name="install-host" id="host-codex">Codex</label>
+            <label><input type="radio" class="sr-only" name="install-host" id="host-grok">Grok</label>
+          </fieldset>
+          <div class="host-install" data-host="claude">
+            <p>Run in your terminal, then start a fresh Claude Code session.</p>
+            <pre tabindex="0"><code id="claude-install">claude plugin marketplace add galleonlabs/boomkin
+claude plugin install boomkin@galleon-boomkin</code></pre>
+            <button class="button primary copy" data-copy-target="claude-install">Copy install commands</button>
+          </div>
+          <div class="host-install" data-host="codex">
+            <p>Run in your terminal, then start a fresh Codex session.</p>
+            <pre tabindex="0"><code id="codex-install">codex plugin marketplace add galleonlabs/boomkin
+codex plugin add boomkin@galleon-boomkin</code></pre>
+            <button class="button primary copy" data-copy-target="codex-install">Copy install commands</button>
+          </div>
+          <div class="host-install" data-host="grok">
+            <p>For Grok Build, install the plugin in your terminal.</p>
+            <pre tabindex="0"><code id="grok-install">grok plugin install 'galleonlabs/boomkin#plugins/boomkin'</code></pre>
+            <button class="button primary copy" data-copy-target="grok-install">Copy install command</button>
+            <p class="grok-portable">Using a hosted Grok Bot? Import the <a href="https://raw.githubusercontent.com/galleonlabs/boomkin/v@@VERSION@@/plugins/boomkin/skills/boomkin/SKILL.md">portable skill file</a> into an agent with web access.</p>
+          </div>
+          <div class="plugin-foot"><a href="@@BASE@@docs/plugin/">Full install guide</a> · <a href="@@BASE@@docs/plugin/#partner-terms">Optional 0.10% swap fee</a></div>
+        </div>
+        <div class="first-question">
+          <h2>Try this after installing</h2>
+          <blockquote id="plugin-first-question">Use Boomkin to compare ETH/USD on Coinbase and Kraken. Include the bid, ask, time and source on each venue.</blockquote>
+          <button class="copy text-button" data-copy-target="plugin-first-question" data-copy-kind="prompt">Copy prompt</button>
+        </div>
+      </div>
+      <div class="agent-section workflow-builder">
+        <div class="agent-intro">
+          <h2>Bring a protocol workflow to your agent.</h2>
+          <p>Choose a task to get its reviewed skill, required inputs and a prompt you can use in your project.</p>
+          <a class="text-link" href="#workflows">Browse all workflows <span aria-hidden="true">↓</span></a>
         </div>
       <div class="agent-builder" id="agent-start" data-region="agent-builder">
         <p id="agent-builder-status" role="status">Loading reviewed workflow choices…</p>
@@ -46,14 +84,6 @@
         <noscript><p>Read a workflow and its requirements in the <a href="@@BASE@@docs/workflows/">workflow guide</a>, then use the <a href="@@BASE@@docs/harnesses/">agent setup guide</a>.</p></noscript>
       </div>
       </div>
-      <div class="desk" aria-label="Explore a Boomkin workflow">
-        <div class="desk-bar"><span class="desk-title">boomkin / workbench</span><span class="desk-hint">Choose a job to see the workflow</span><a href="@@BASE@@docs/projects/" aria-label="Read about projects"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div>
-        <div class="desk-body">
-          <div class="desk-menu" role="tablist" aria-label="Workflow"><button role="tab" aria-selected="true" aria-controls="desk-panel" id="tab-research" data-demo="research">Research an asset</button><button role="tab" aria-selected="false" aria-controls="desk-panel" id="tab-wallet" tabindex="-1" data-demo="wallet">Review a wallet</button><button role="tab" aria-selected="false" aria-controls="desk-panel" id="tab-strategy" tabindex="-1" data-demo="strategy">Test a strategy</button><div class="desk-native"><span>Native research</span><strong>Hermes · optional</strong><span>Skills &amp; source</span><strong>Galleon · MIT</strong></div></div>
-          <div class="desk-content" id="desk-panel" role="tabpanel" aria-labelledby="tab-research" tabindex="0"><div class="prompt"><span>You</span><p id="demo-question">Resolve ETH, check the market and save the sources I can review.</p></div><div class="response"><div class="agent-label"><span class="brand-mark" aria-hidden="true"></span> Boomkin <span>Workflow preview</span></div><h2 id="demo-heading">Resolve the asset and save the evidence.</h2><p id="demo-description">Resolve the CoinGecko ID, retrieve public prices and record source timestamps. Missing or stale fields stay visible.</p><div class="evidence-list" id="demo-evidence"><div><span>Identity</span><strong>ethereum · USD</strong></div><div><span>Market data</span><strong>CoinGecko public API</strong></div><div><span>Deliverable</span><strong>Timestamped evidence bundle</strong></div></div><div class="desk-command"><code id="demo-command">boomkin desk</code><button class="copy icon-button" aria-label="Copy workflow command" data-copy-target="demo-command"><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="7" y="7" width="9" height="10" rx="1.5"/><path d="M12 7V3H3v9h4"/></svg></button></div></div></div>
-        </div>
-        <div class="desk-foot"><span>Research and review first. Financial actions use your provider and your authorization.</span><a href="@@BASE@@docs/connections/">How tools connect <span aria-hidden="true">↗</span></a></div>
-      </div>
     </section>
     <section class="light-section" id="workflows"><div class="wrap">
       <div class="section-intro"><h2>Choose a workflow</h2><p>Find a protocol or task. Read its skill, inspect the inputs and install it where you work.</p></div>
@@ -62,9 +92,8 @@
       <noscript><p><a href="@@BASE@@docs/workflows/">Read all protocol workflows and their commands.</a></p></noscript>
     </div></section>
     <section class="packs-section light-section" id="packs"><div class="wrap"><div class="section-intro"><h2>DeFi skill packs</h2><p>Install only the packs you need in Hermes, Claude Code, Codex, Cursor, Gemini CLI or OpenClaw.</p></div><details class="pack-catalog"><summary>Browse the skill packs</summary><div class="pack-grid" id="pack-grid"><p>Loading reviewed packs…</p></div></details><div class="section-bottom"><a href="https://github.com/galleonlabs/crypto-defi-skills">Explore crypto-defi-skills <span aria-hidden="true">↗</span></a><span id="pack-summary"></span></div></div></section>
-    <section class="start-section wrap" id="start"><div><h2>Install Boomkin</h2><p>Open the desk, prepare public tools and choose a task. Model sign-in is optional.</p><a class="text-link" href="@@BASE@@docs/">Read the setup guide <span aria-hidden="true">↗</span></a><p class="small">macOS or Linux · Bun and Git · Windows via WSL2</p></div><div class="install-block"><div class="mini-title"><span>Terminal</span><button class="copy text-button" data-copy-target="install-command">Copy commands</button></div><pre id="install-command"><code>bun install -g boomkin@0.14.0
-boomkin desk</code></pre><div class="install-foot">Prepare public tools in the desk. Optional model sign-in stays with Hermes.</div></div></section>
+
   </main>
-  <footer class="footer wrap"><a class="wordmark" href="@@BASE@@">boomkin<span class="brand-mark" aria-hidden="true"></span></a><p>Local DeFi research.</p><div><a href="@@BASE@@docs/">Documentation</a><a href="https://github.com/galleonlabs/boomkin">GitHub</a><a href="https://github.com/galleonlabs/crypto-defi-skills">Skill library</a><a href="https://github.com/galleonlabs/boomkin/blob/main/LICENSE">MIT license</a></div><span class="footer-credit">Built by <a href="https://andrewwilkinson.io/?utm_source=boomkin&amp;utm_medium=footer&amp;utm_campaign=portfolio">Andrew Wilkinson</a> · <a href="https://github.com/sponsors/ADWilkinson">Sponsor</a></span></footer>
+  <footer class="footer wrap"><a class="wordmark" href="@@BASE@@">boomkin<span class="brand-mark" aria-hidden="true"></span></a><p>DeFi research in your agent.</p><div><a href="@@BASE@@docs/">Documentation</a><a href="https://github.com/galleonlabs/boomkin">GitHub</a><a href="https://github.com/galleonlabs/crypto-defi-skills">Skill library</a><a href="https://github.com/galleonlabs/boomkin/blob/main/LICENSE">MIT license</a></div><span class="footer-credit">Built by <a href="https://andrewwilkinson.io/?utm_source=boomkin&amp;utm_medium=footer&amp;utm_campaign=portfolio">Andrew Wilkinson</a> · <a href="https://github.com/sponsors/ADWilkinson">Sponsor</a></span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body></html>

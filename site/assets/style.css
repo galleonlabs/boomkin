@@ -110,3 +110,56 @@ button,[role=button],summary{user-select:none;-webkit-user-select:none}
 @media(max-width:1050px){.hero-agent{gap:32px}.agent-choices{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.hero-agent{grid-template-columns:minmax(0,1fr);gap:32px;margin-bottom:56px}.hero-intro{padding-top:0}}
 @media(max-width:760px){.hero-intro h1{font-size:40px}.hero-agent .hero-copy{font-size:15px}.agent-builder{margin-top:0}}
+
+.plugin-install {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 36px);
+  min-width: 0;
+  scroll-margin-top: 24px;
+}
+.plugin-install h2 {font-size: 28px; letter-spacing: -.035em; line-height: 1.2}
+.host-picker {display: flex; min-width: 0; gap: 4px; margin: 22px 0 0; padding: 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg)}
+.host-picker label {position: relative; flex: 1; padding: 12px 4px; cursor: pointer; text-align: center; font-size: 14px; font-weight: 600; color: var(--muted); border-radius: 5px}
+.host-picker label:has(:checked) {background: var(--panel); color: var(--fg)}
+.host-picker label:has(:focus-visible) {outline: 2px solid var(--accent); outline-offset: 1px}
+.host-install {display: none}
+.plugin-install:has(#host-claude:checked) [data-host=claude],
+.plugin-install:has(#host-codex:checked) [data-host=codex],
+.plugin-install:has(#host-grok:checked) [data-host=grok] {display: block}
+.host-install p {margin: 20px 0 14px; font-size: 15px; line-height: 1.55; color: var(--muted)}
+.host-install pre {overflow-x: auto; padding: 15px; margin: 12px 0 18px; background: var(--bg); border-radius: 6px; font-size: 13px; line-height: 1.75; color: var(--fg)}
+.host-install .button {min-height: 46px; cursor: pointer}
+.plugin-foot {border-top: 1px solid var(--line); margin-top: 22px; padding-top: 16px; font-size: 13px}
+.grok-portable a, .plugin-foot a {text-decoration: underline; text-underline-offset: 3px}
+.first-question {margin-top: 30px; padding-left: 17px; border-left: 2px solid var(--accent)}
+.first-question h2 {font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--muted)}
+.first-question blockquote {margin: 8px 0; max-width: 38ch; font-size: 16px; line-height: 1.55}
+.first-question button {padding: 6px 0; min-height: 34px}
+.hero .workflow-builder {border-top: 1px solid var(--line); padding-block: 64px; align-items: start}
+@media (max-width: 760px) {
+  .hero .workflow-builder {padding-block: 42px}
+  .workflow-builder .agent-builder {margin-top: 24px}
+  .plugin-install {scroll-margin-top: 12px}
+  .host-install pre {font-size: 12px}
+  .first-question {margin-top: 20px}
+  .first-question button {min-height: 44px}
+}
+
+.hero-agent {
+  grid-template-areas: "intro installer" "question installer";
+  grid-template-rows: auto 1fr;
+  row-gap: 28px;
+}
+.hero-agent .hero-intro {grid-area: intro}
+.hero-agent .plugin-install {grid-area: installer}
+.hero-agent .first-question {grid-area: question; margin-top: 0}
+@media (max-width: 900px) {
+  .hero-agent {grid-template-areas: "intro" "installer" "question"; grid-template-rows: auto; row-gap: 24px}
+}
+@media (max-width: 760px) {
+  .header nav a[href="#install"] {display: inline-flex}
+  .header nav a[href="#workflows"] {display: none}
+  .host-install pre {white-space: pre-wrap; overflow-wrap: anywhere}
+}

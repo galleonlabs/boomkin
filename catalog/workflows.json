@@ -394,7 +394,7 @@
         "Quote intent or existing Across deposit/transaction identity"
       ],
       "output": "Dated route/quote, fees and destination minimum, exact unsigned target/calldata, deposit identity and separate fill/refund reconciliation with unresolved outcomes.",
-      "access": "Current official Across API requires configured Bearer access and integratorId. Public chain reads can reconcile a known deposit without sending an action."
+      "access": "Across V5 requires a configured Bearer API key. Public chain reads can reconcile a known deposit without sending an action."
     },
     {
       "id": "explorer-diligence",
@@ -746,10 +746,10 @@
       "pack": "defi-routing-skills",
       "inputs": [
         "Origin/destination chain, tokens, amount and recipient",
-        "Integrator identity and quote/deposit or source transaction"
+        "Quote order ID, deposit or source transaction"
       ],
       "output": "Quote fees/limits, deposit identity, fill deadline and actual destination token/recipient/amount or refund status.",
-      "access": "Current Across API requires configured Bearer access and integratorId; legacy suggested-fees is not the default route."
+      "access": "Across V5 identifies the integrator by its Bearer API key. Check transfer status using the order ID."
     },
     {
       "id": "circle-cctp",

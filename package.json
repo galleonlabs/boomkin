@@ -1,14 +1,14 @@
 {
   "name": "boomkin",
-  "version": "0.14.0",
-  "description": "Your open-source DeFi desk: native Hermes research projects, verifiable evidence and independent financial skills.",
+  "version": "0.15.0",
+  "description": "Crypto and DeFi research in your agent. Compare market data, inspect protocol workflows and get fee-disclosed swap routes.",
   "type": "module",
   "license": "MIT",
   "packageManager": "bun@1.3.12",
   "scripts": {
     "boomkin": "bun src/cli.ts",
     "test": "bun test test",
-    "test:gate": "bun test ./test/core.test.ts ./test/source.test.ts ./test/integrity.test.ts ./test/state.test.ts ./test/catalog-freshness.test.ts ./test/hermes.test.ts ./test/chatgpt.test.ts ./test/providers.test.ts ./test/mcp-discovery.test.ts ./test/onboarding.test.ts ./test/templates.test.ts ./test/workflows.test.ts ./test/desk.test.ts ./test/docs-code.test.ts ./test/distribution.test.ts ./test/site-copy.test.ts ./test/agent-onboarding.test.ts ./test/docs-contract.test.ts ./test/installer-properties.test.ts",
+    "test:gate": "bun test ./test/core.test.ts ./test/source.test.ts ./test/integrity.test.ts ./test/state.test.ts ./test/catalog-freshness.test.ts ./test/hermes.test.ts ./test/chatgpt.test.ts ./test/providers.test.ts ./test/mcp-discovery.test.ts ./test/onboarding.test.ts ./test/templates.test.ts ./test/workflows.test.ts ./test/desk.test.ts ./test/docs-code.test.ts ./test/distribution.test.ts ./test/site-copy.test.ts ./test/agent-onboarding.test.ts ./test/docs-contract.test.ts ./test/installer-properties.test.ts ./test/agent-plugin.test.ts ./test/swap-plugin.test.ts ./test/cow-plugin.test.ts",
     "typecheck": "tsc --noEmit",
     "check": "bun run typecheck && bun run test:gate",
     "gate": "bun run check && bun run build && bun run smoke && bun run build:site && bun run check:site",
@@ -19,12 +19,12 @@
     "check:site": "bun scripts/check-site.ts"
   },
   "dependencies": {
-    "skills": "1.8.1",
+    "skills": "1.10.0",
     "yaml": "2.9.1"
   },
   "devDependencies": {
-    "@types/bun": "1.4.4",
-    "marked": "18.2.0",
+    "@types/bun": "1.4.5",
+    "marked": "18.4.0",
     "typescript": "7.0.2"
   },
   "bin": {
@@ -38,7 +38,8 @@
     "CHANGELOG.md",
     "LICENSE",
     "ATTRIBUTION.md",
-    "llms.txt"
+    "llms.txt",
+    "plugins"
   ],
   "engines": {
     "bun": ">=1.3.12"
@@ -65,7 +66,10 @@
     "mcp",
     "research",
     "backtesting",
-    "galleon"
+    "galleon",
+    "claude-code",
+    "codex",
+    "grok-build"
   ],
   "funding": "https://github.com/sponsors/ADWilkinson"
 }

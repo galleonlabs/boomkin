@@ -1,15 +1,15 @@
-# Your first Boomkin session
+# Getting started with Boomkin
 
-[Open the local desk](DESK.md) for guided public research and saved results. [Try the browser lab](https://galleonlabs.github.io/boomkin/lab/) before installation. Native Hermes chat and advanced profile setup remain available below.
+For Claude Code, Codex or Grok Build, [install the Boomkin plugin and ask for a live price comparison](AGENT-PLUGIN.md#install). Your host supplies the model. The rest of this guide covers the optional CLI, local desk and Hermes profiles.
 
 [README](../README.md#get-started) · [Choose a workflow](WORKFLOWS.md) · [Connect a provider](CONNECTIONS.md) · [Agent index](AGENT-INDEX.md)
 
-## Install and start
+## Install and start the local desk
 
 Use macOS or Linux with [Bun](https://bun.sh) 1.3.12+ and Git. Keep Bun's global bin directory on your shell path. Windows users can use WSL2; an existing native Windows Hermes installation can also be reused through its official flow.
 
 ```bash
-bun install -g boomkin@0.14.0
+bun install -g boomkin@0.15.0
 boomkin desk
 ```
 

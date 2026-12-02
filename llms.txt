@@ -1,12 +1,14 @@
 # Boomkin
 
-> Your open-source DeFi desk on native Hermes: reviewed skills, bounded research workflows, source evidence and local strategy tests.
+> Crypto and DeFi research in Claude Code, Codex and Grok Build. Compare live USD quotes, inspect protocol workflows, and prepare fee-disclosed unsigned routes.
 
-The source-controlled catalogs own the current workflow, pack, skill and provider inventory. Provider discovery does not connect or install every listed service. CoinGecko is the sole onboarding default. Other harnesses receive portable skills only.
+The source-controlled catalogs own the current workflow, pack, skill and provider inventory. Provider discovery does not connect or install every listed service. CoinGecko is the sole onboarding default. The plugin uses independent public exchange feeds for its first market comparison.
 
 ## Start here
 
-- [README](https://github.com/galleonlabs/boomkin/blob/main/README.md): product, browser demo, installation and first public-data task.
+- [Native plugin, portable skill and commercial terms](https://github.com/galleonlabs/boomkin/blob/main/docs/AGENT-PLUGIN.md)
+
+- [README](https://github.com/galleonlabs/boomkin/blob/main/README.md): installation and first public-data task.
 - [Agent documentation index](https://github.com/galleonlabs/boomkin/blob/main/docs/AGENT-INDEX.md): task routing, authoritative artifacts and operating boundaries.
 - [Repository instructions](https://github.com/galleonlabs/boomkin/blob/main/AGENTS.md): contributor ownership and required checks.
 - [Live strategy lab](https://galleonlabs.github.io/boomkin/lab/): local browser simulation with dated or synthetic daily observations.
