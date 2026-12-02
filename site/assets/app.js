@@ -33,31 +33,6 @@ document.addEventListener('click', async event => {
   }
 });
 document.querySelectorAll('.docs-mobile-nav select').forEach(select => select.addEventListener('change', () => { location.href = select.value; }));
-const demos = {
-  wallet: {question:'Find the fees, funding costs and exposure in a public Hyperliquid wallet.',heading:'See where the costs came from.',description:'Capture a bounded activity window, preserve raw source hashes and reconcile realized PnL, signed fees and funding. Partial history and unsupported markets stay visible.',evidence:[['Inputs','Public account + UTC review window'],['Account data','Official Hyperliquid public info API'],['Deliverable','Cost attribution + coverage limits']]},
-  research: {question:'Resolve ETH, check the market and save the sources I can review.',heading:'Resolve the asset and save the evidence.',description:'Resolve the CoinGecko ID, retrieve public prices and record source timestamps. Missing or stale fields stay visible.',evidence:[['Identity','ethereum · USD'],['Market data','CoinGecko public API'],['Deliverable','Timestamped evidence bundle']]},
-  strategy: {question:'Test a moving-average rule against buy-and-hold, including trading costs.',heading:'Test the rule against buy-and-hold.',description:'Run the local daily spot engine with prior-observation signals, next-observation fills, fixed fees and adverse slippage. Inspect flow-neutral returns and drawdown.',evidence:[['Inputs','Dated prices + strategy rules'],['Execution model','Next observation · long-only spot'],['Deliverable','Trade log + same-flow benchmark']]},
-};
-const tabs = [...document.querySelectorAll('[data-demo]')];
-function chooseDemo(tab) {
-  const demo = demos[tab.dataset.demo];
-  if (!demo) return;
-  tabs.forEach(item => { const active = item === tab; item.setAttribute('aria-selected', String(active)); item.tabIndex = active ? 0 : -1; });
-  byId('desk-panel').setAttribute('aria-labelledby',tab.id);
-  byId('demo-question').textContent=demo.question; byId('demo-heading').textContent=demo.heading; byId('demo-description').textContent=demo.description;
-  byId('demo-evidence').innerHTML=demo.evidence.map(([label,value])=>`<div><span>${escape(label)}</span><strong>${escape(value)}</strong></div>`).join('');
-  byId('demo-command').textContent='boomkin desk';
-}
-tabs.forEach((tab,index) => {
-  tab.addEventListener('click',()=>chooseDemo(tab));
-  tab.addEventListener('keydown',event=>{
-    let target;
-    if(event.key==='ArrowRight') target=tabs[(index+1)%tabs.length];
-    if(event.key==='ArrowLeft') target=tabs[(index-1+tabs.length)%tabs.length];
-    if(event.key==='Home') target=tabs[0]; if(event.key==='End') target=tabs.at(-1);
-    if(target){event.preventDefault();chooseDemo(target);target.focus();}
-  });
-});
 const packNames = {'defi-agent-skills':'Agent plans','defi-prediction-skills':'Prediction markets','lp-skills':'Liquidity','hyperliquid-skills':'Hyperliquid','defi-data-skills':'Market data','defi-infra-skills':'Infrastructure','defi-lending-skills':'Lending','defi-staking-skills':'Staking','defi-yield-skills':'Yield','defi-tokenized-assets-skills':'Tokenized assets','defi-routing-skills':'Swaps & bridges','defi-derivatives-skills':'Derivatives','defi-portfolio-skills':'Portfolio','defi-security-skills':'Security','defi-payments-skills':'Payments','defi-governance-skills':'Governance','defi-strategy-skills':'Strategy testing'};
 export function filterWorkflows(workflows, query) {
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);

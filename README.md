@@ -28,7 +28,7 @@ Your agent reads the two exchanges independently and links to each source. If on
 
 ## Fees
 
-Market research and workflow lookup are free of Boomkin fees. For an eligible Base or Ethereum swap you can ask for a standard route, or compare it with a partner route that pays Galleon Labs 10 basis points (0.10%) of the input. On 100 USDC that’s 0.10 USDC. You choose the route and sign in your own wallet. Peer fiat referrals follow Peer’s own program. [Provider terms and treasury](docs/AGENT-PLUGIN.md#partner-terms)
+Market research and workflow lookup are free of Boomkin fees. For an eligible Base or Ethereum swap you can ask for a standard route, or compare it with a partner route that pays Galleon Labs 10 basis points (0.10%) of the input. On 100 USDC that’s 0.10 USDC. You choose the route and sign in your own wallet. CoW Protocol also supports an opt-in 10 bps Ethereum quote under its own partner program. Peer fiat referrals follow Peer’s terms. [Provider terms and treasury](docs/AGENT-PLUGIN.md#partner-terms)
 
 ## Optional local tools
 

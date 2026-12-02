@@ -21,7 +21,7 @@ Charts and metrics identify their asset, units, source, observation/retrieval ti
 
 ## Responsive and accessible behavior
 
-Use labeled native controls, visible focus, landmarks and a coherent heading order. Preserve the workbench's keyboard tabs, workflow selection state, live progress and manual copy fallback. Respect reduced motion. Commands, tables and long source identities scroll or wrap inside their content area; mobile pages must not widen to fit them.
+Use labeled native controls, visible focus, landmarks and a coherent heading order. Preserve keyboard access to the host picker, workflow selection state, live progress and manual copy fallback. Respect reduced motion. Commands, tables and long source identities scroll or wrap inside their content area; mobile pages must not widen to fit them.
 
 After changing UI, inspect affected desktop and mobile views, keyboard travel and error/empty states. Run the native checks and verify the serving revision using [docs/WEBSITE.md](docs/WEBSITE.md). Current rendered behavior is the acceptance surface; old captures are not a separate design authority.
 

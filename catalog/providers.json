@@ -582,17 +582,17 @@
       ],
       "summary": "Use explicit read/build allowlists; verify destination recipient asset amount and source/destination hashes, embedded beneficiary.",
       "sources": [
-        "https://skills.across.to/",
-        "https://docs.across.to/api-reference"
+        "https://docs.across.to/introduction/migration-guide",
+        "https://skills.across.to/"
       ],
       "review": {
         "status": "primary-source-reviewed",
-        "checkedOn": "2026-10-25",
-        "notes": "Current REST reference requires Bearer API access and integratorId for every request; use Swap API /swap/approval, with amount interpreted by tradeType. Suggested Fees is legacy. The separate hosted MCP remains a reference-only surface; prior tool discovery did not establish data access or transaction capability."
+        "checkedOn": "2026-12-02",
+        "notes": "The V5 API identifies the integrator by its Bearer API key. Request routes with POST /v1/quotes. App fees need provider activation. Hosted MCP is a separate reference surface with independently verified access requirements."
       },
       "access": {
         "kind": "mixed",
-        "requirements": "REST API requires the user's configured Bearer API key and integratorId. Hosted MCP authority must be independently reviewed; no setup connection is supplied by Boomkin."
+        "requirements": "The V5 REST API requires a configured Bearer API key. Hosted MCP access requires separate review."
       },
       "cost": "mixed",
       "authority": "mixed",

@@ -269,9 +269,11 @@ test("core CI covers catalog installation while native compatibility follows int
   const packageFile = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   const scripts = packageFile.scripts;
   const version = `boomkin@${packageFile.version}`;
-  for (const path of ["README.md", "docs/GETTING-STARTED.md", "docs/DESK.md", "docs/UPDATES.md", "site/docs/start.md", "site/index.html"]) {
+  for (const path of ["README.md", "docs/GETTING-STARTED.md", "docs/DESK.md", "docs/UPDATES.md", "site/docs/start.md"]) {
     expect(await readFile(new URL(`../${path}`, import.meta.url), "utf8")).toContain(version);
   }
+  const homepage = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  for (const install of ["claude plugin install", "codex plugin add", "grok plugin install"]) expect(homepage).toContain(install);
   expect(await readFile(new URL("../docs/AGENT-INDEX.md", import.meta.url), "utf8")).toContain(`${providerRegistry.providers.length} discovery entries`);
   expect(await readFile(new URL("../site/docs/start.md", import.meta.url), "utf8")).toContain(`${providerRegistry.providers.length} source-reviewed entries`);
   expect(scripts.check).toBe("bun run typecheck && bun run test:gate");

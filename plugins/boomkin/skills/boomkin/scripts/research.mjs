@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { swapQuote, prepareSwap } from './swap.mjs';
+import { cowQuote } from './cow.mjs';
 
 export async function readJson(url, init = {}) {
   const response = await fetch(url, { ...init, redirect: 'error', signal: AbortSignal.timeout(12000) });
@@ -53,9 +54,10 @@ export async function findWorkflow(words) {
 async function run([command, ...args]) {
   if (command === 'market' && args.length === 1) return market(args[0]);
   if (command === 'find') return findWorkflow(args.join(' '));
+  if (command === 'cow-quote' && args.length === 6) return cowQuote(args, readJson);
   if (command === 'quote' && args.length === 5) return swapQuote(args, readJson);
   if (command === 'prepare' && args.length === 8) return prepareSwap(args, readJson);
-  throw new Error('Use market SYMBOL | find TASK | quote CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT standard|partner | prepare CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT standard|partner WALLET MIN_RAW_OUT SLIPPAGE_BPS.');
+  throw new Error('Use market SYMBOL | find TASK | cow-quote ethereum TOKEN_IN TOKEN_OUT RAW_AMOUNT WALLET standard|partner | quote CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT standard|partner | prepare CHAIN TOKEN_IN TOKEN_OUT RAW_AMOUNT standard|partner WALLET MIN_RAW_OUT SLIPPAGE_BPS.');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
